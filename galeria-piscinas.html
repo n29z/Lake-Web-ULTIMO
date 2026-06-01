@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piscinas — Galería Lake Villa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans:['Inter','sans-serif'], serif:['Playfair Display','serif'] },
+                    colors: { bgPrimary:'#F1D8BB', accentPrimary:'#8DC0D1', accentSecondary:'#D9A384', cardBg:'#FAF3EA' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        #mobile-menu.open { opacity: 1; pointer-events: auto; }
+        .dropdown-menu { opacity:1; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+        #menu-btn { background:transparent; border:0; padding:0; cursor:pointer; outline:none; top:26px; transition:top 0.3s ease; position:fixed; }
+        #menu-btn:focus { outline:none; }
+        #menu-btn .bar { position:absolute; left:50%; width:24px; height:2.5px; background:#fff; border-radius:2px; transform:translateX(-50%); transition:transform 0.4s cubic-bezier(0.65,0,0.35,1), top 0.4s cubic-bezier(0.65,0,0.35,1), opacity 0.2s ease; }
+        #menu-btn .bar:nth-child(1) { top:9px; }
+        #menu-btn .bar:nth-child(2) { top:15px; }
+        #menu-btn .bar:nth-child(3) { top:21px; }
+        #menu-btn.open .bar:nth-child(1) { top:15px; transform:translateX(-50%) rotate(45deg); }
+        #menu-btn.open .bar:nth-child(2) { opacity:1; transform:translateX(-50%) scaleX(0); }
+        #menu-btn.open .bar:nth-child(3) { top:15px; transform:translateX(-50%) rotate(-45deg); }
+        #menu-btn.scrolled { top:18px; }
+
+
+        /* Collage grid */
+        .collage-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 2fr 1.5fr;
+            grid-template-rows: repeat(5, 220px);
+            gap: 12px;
+        }
+        @media (max-width: 767px) {
+            .collage-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(8, 180px);
+            }
+            .collage-grid > div { grid-column: auto !important; grid-row: auto !important; }
+        }
+        @media (max-width: 480px) {
+            .collage-grid { grid-template-columns: 1fr; grid-template-rows: repeat(10, 220px); }
+        }
+
+        .carousel-container { position: relative; overflow: hidden; border-radius: 1.5rem; background: #f5f5f5; width: 100%; }
+        .carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.25,1,0.5,1); will-change: transform; }
+        .carousel-slide { flex-shrink: 0; overflow: hidden; }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+        .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #D9A384; opacity: 0.35; cursor: pointer; transition: all 0.3s; border: none; padding: 0; flex-shrink: 0; }
+        .carousel-dot.active { opacity: 1; width: 24px; border-radius: 4px; }
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.85); border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: all 0.2s; backdrop-filter: blur(4px); }
+        .carousel-btn:hover { background: white; transform: translateY(-50%) scale(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .carousel-prev { left: 12px; }
+        .carousel-next { right: 12px; }
+        .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+        .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #D9A384; opacity: 0.35; cursor: pointer; transition: all 0.3s; border: none; padding: 0; flex-shrink: 0; }
+        .carousel-dot.active { opacity: 1; width: 24px; border-radius: 4px; }
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.85); border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: all 0.2s; backdrop-filter: blur(4px); }
+        .carousel-btn:hover { background: white; transform: translateY(-50%) scale(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .carousel-prev { left: 12px; }
+        .carousel-next { right: 12px; }
+    </style>
+</head>
+<body class="bg-bgPrimary text-neutral-800">
+
+    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-5 px-6 md:px-12 text-white bg-neutral-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+                <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 text-accentPrimary cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 bg-bgPrimary/60 text-neutral-900 font-black border-l-2 border-accentPrimary text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <!-- GUÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GUÍA TURÍSTICA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full right-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[200px] border border-neutral-100">
+                            <a href="turismo.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-base"></iconify-icon> Turismo
+                            </a>
+                            <a href="gastronomia.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-base"></iconify-icon> Gastronomía
+                            </a>
+                            <a href="entretenimiento.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-base"></iconify-icon> Entretenimiento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
+            </div>
+        </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:1; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
+    </nav>
+
+
+    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
+        <a href="index.html#home" class="font-serif text-4xl m-link">Inicio</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <!-- Guía accordion -->
+        <div class="text-center">
+            <button id="guide-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Guía Turística <iconify-icon id="guide-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="guide-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-4 pt-5">
+                    <a href="turismo.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-xl"></iconify-icon>Turismo
+                    </a>
+                    <a href="gastronomia.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-xl"></iconify-icon>Gastronomía
+                    </a>
+                    <a href="entretenimiento.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-xl"></iconify-icon>Entretenimiento
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
+    </div>
+
+
+<!-- PAGE TITLE -->
+<div class="bg-bgPrimary pt-28 pb-8 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-2xl"></iconify-icon>
+        <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-700 mb-1">Galería Lake Villa</p>
+            <h1 class="font-serif text-3xl md:text-4xl text-neutral-950">Piscinas</h1>
+        </div>
+    </div>
+</div>
+
+
+<!-- GALLERY CAROUSEL -->
+<section class="bg-white py-12 px-4 md:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-start">
+
+            <!-- Carrusel -->
+            <div class="w-full lg:w-[50%]">
+                <div class="carousel-container js-carousel">
+                    <div class="carousel-track">
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234614/IMG-20230207-WA0040_qrsgse.png" alt="Foto 1" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234613/IMG-20230207-WA0039_cki8tr.png" alt="Foto 2" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234653/IMG-20230207-WA0070_iudx1a.png" alt="Foto 3" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234653/IMG-20230207-WA0069_igr8du.png" alt="Foto 4" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234619/IMG-20230207-WA0064_fynyal.png" alt="Foto 5" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234616/IMG-20230207-WA0043_wcdajm.png" alt="Foto 6" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234617/IMG-20230207-WA0066_wcbent.png" alt="Foto 7" loading="lazy"></div>
+                        <div class="carousel-slide"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234615/IMG-20230207-WA0061_lepdpj.png" alt="Foto 8" loading="lazy"></div>
+                        
+                    </div>
+                    <button class="carousel-btn carousel-prev" aria-label="Anterior">
+                        <iconify-icon icon="solar:alt-arrow-left-bold" class="text-neutral-700 text-lg"></iconify-icon>
+                    </button>
+                    <button class="carousel-btn carousel-next" aria-label="Siguiente">
+                        <iconify-icon icon="solar:alt-arrow-right-bold" class="text-neutral-700 text-lg"></iconify-icon>
+                    </button>
+                </div>
+                <div class="carousel-dots">
+                    <button class="carousel-dot active" aria-label="Foto 1"></button>
+                    <button class="carousel-dot" aria-label="Foto 2"></button>
+                    <button class="carousel-dot" aria-label="Foto 3"></button>
+                    <button class="carousel-dot" aria-label="Foto 4"></button>
+                    <button class="carousel-dot" aria-label="Foto 5"></button>
+                    <button class="carousel-dot" aria-label="Foto 6"></button>
+                    <button class="carousel-dot" aria-label="Foto 7"></button>
+                    <button class="carousel-dot" aria-label="Foto 8"></button>
+                </div>
+            </div>
+            <!-- Especificaciones -->
+            <div class="w-full lg:w-[42%] pt-2">
+                <h2 class="font-serif text-3xl md:text-4xl text-neutral-900 mb-4">Piscinas & Spa</h2>
+                <p class="text-neutral-600 text-base leading-relaxed mb-5">El área de piscinas de Lake Villa es única en la zona. Pileta exterior, pileta cubierta, jacuzzi y sauna para relajarte durante tu estadía.</p>
+                <div class="flex items-center gap-2 mb-6 text-accentSecondary font-bold text-sm uppercase tracking-widest">
+                    <iconify-icon icon="solar:users-group-two-rounded-bold" class="text-base"></iconify-icon>
+                    Uso exclusivo de huéspedes
+                </div>
+                <div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="solar:swimming-bold" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Piscina exterior al aire libre</span>
+                        </div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="solar:waterdrops-bold" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Pileta cubierta</span>
+                        </div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="solar:water-bold" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Jacuzzi / Hidromasaje</span>
+                        </div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="solar:sun-fog-bold" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Sauna</span>
+                        </div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="mdi:shower-head" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Ducha doble en área de piscina</span>
+                        </div>
+                        <div class="flex items-start gap-3 py-3 border-b border-neutral-100 last:border-0">
+                            <iconify-icon icon="solar:star-bold" class="text-accentSecondary text-xl mt-0.5 shrink-0"></iconify-icon>
+                            <span class="text-neutral-700 text-sm leading-relaxed">Único complejo con jacuzzi en la zona</span>
+                        </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-neutral-900 py-24 px-6 text-center rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-2xl mx-auto reveal">
+        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.3em] mb-6 block">Tu refugio en el lago</span>
+        <h3 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Reservá tu estancia en <span class="italic text-accentSecondary">Lake Villa</span></h3>
+        <p class="text-neutral-400 text-lg mb-12 font-light leading-relaxed">Cada rincón que ves en esta galería puede ser tuyo. Reservá ahora y viví la experiencia.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white text-neutral-900 hover:bg-accentPrimary hover:text-white hover:scale-105 px-8 sm:px-12 py-5 sm:py-6 rounded-full font-bold uppercase tracking-widest text-[11px] whitespace-nowrap transition-all duration-500 shadow-xl hover:shadow-accentPrimary/30">
+                <iconify-icon icon="logos:airbnb-icon" class="text-xl"></iconify-icon> Reservar en Airbnb
+            </a>
+            <a href="https://wa.me/message/R22YHZNUK776J1" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white hover:text-neutral-900 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[11px] transition-all duration-500 border border-white/20">
+                <iconify-icon icon="logos:whatsapp-icon" class="text-xl"></iconify-icon> Consultar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-neutral-900 border-t border-white/10 text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="font-serif text-2xl tracking-tight uppercase">LakeVilla</a>
+        <div class="flex flex-wrap justify-center gap-5 text-[10px] font-bold uppercase tracking-widest text-neutral-900 font-bold">
+            <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+            <a href="turismo.html" class="hover:text-white transition-colors">Turismo</a>
+            <a href="gastronomia.html" class="hover:text-white transition-colors">Gastronomía</a>
+            <a href="entretenimiento.html" class="hover:text-white transition-colors">Entretenimiento</a>
+            <a href="index.html#contact" class="hover:text-white transition-colors">Contacto</a>
+        </div>
+        <p class="text-neutral-700 text-[10px] tracking-[0.3em] uppercase">© 2026 Lake Villa</p>
+    </div>
+</footer>
+
+
+
+    <script>
+        // Navbar scroll effect
+        const nav     = document.getElementById('navbar');
+        const menuBtn = document.getElementById('menu-btn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('py-4'); nav.classList.remove('py-5');
+                nav.classList.remove('py-6'); menuBtn.classList.add('scrolled');
+            } else {
+                nav.classList.remove('py-4'); nav.classList.add('py-5');
+                nav.classList.add('py-6'); menuBtn.classList.remove('scrolled');
+            }
+        });
+        // Mobile menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('open');
+            if (isOpen) { mobileMenu.classList.remove('open'); menuBtn.classList.remove('open'); document.body.style.overflow = ''; }
+            else { mobileMenu.classList.add('open'); menuBtn.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+        // Accordions
+        function makeAccordion(btnId, subId, arrowId) {
+            const btn = document.getElementById(btnId);
+            const sub = document.getElementById(subId);
+            const arr = document.getElementById(arrowId);
+            if (!btn || !sub) return;
+            btn.addEventListener('click', () => {
+                const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+                sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+                if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
+            });
+        }
+        makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+        makeAccordion('guide-toggle',   'guide-submenu',   'guide-arrow');
+        // Reveal
+        const observer = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('active'); }); }, { threshold: 0.1 });
+    
+
+    // Carousel — usa anchos en píxeles para evitar problemas con flex %
+    function initCarousel(carousel) {
+        var track   = carousel.querySelector('.carousel-track');
+        var slides  = carousel.querySelectorAll('.carousel-slide');
+        var dots    = carousel.parentElement.querySelectorAll('.carousel-dot');
+        var prev    = carousel.querySelector('.carousel-prev');
+        var next    = carousel.querySelector('.carousel-next');
+        var current = 0;
+        var timer;
+
+        function setSize() {
+            var w = carousel.clientWidth;
+            var h = Math.round(w * 3 / 4); // ratio 4:3
+            carousel.style.height = h + 'px';
+            slides.forEach(function(s) {
+                s.style.width  = w + 'px';
+                s.style.height = h + 'px';
+            });
+        }
+
+        function goTo(n) {
+            current = ((n % slides.length) + slides.length) % slides.length;
+            track.style.transform = 'translateX(-' + (current * carousel.clientWidth) + 'px)';
+            dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+        }
+
+        setSize();
+        window.addEventListener('resize', function() { setSize(); goTo(current); });
+
+        dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
+        if (prev) prev.addEventListener('click', function() { goTo(current - 1); });
+        if (next) next.addEventListener('click', function() { goTo(current + 1); });
+
+        timer = setInterval(function() { goTo(current + 1); }, 4500);
+        carousel.addEventListener('mouseenter', function() { clearInterval(timer); });
+        carousel.addEventListener('mouseleave', function() { timer = setInterval(function() { goTo(current + 1); }, 4500); });
+
+        var startX = 0;
+        track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, {passive:true});
+        track.addEventListener('touchend', function(e) {
+            var diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
+        }, {passive:true});
+
+        goTo(0);
+    }
+
+    document.querySelectorAll('.js-carousel').forEach(function(c) { initCarousel(c); });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

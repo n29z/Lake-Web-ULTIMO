@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="icon" href="images/favicon.webp">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
     
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     
@@ -34,6 +34,8 @@
 
     <style>
         body { -webkit-font-smoothing: antialiased; }
+        .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -75,41 +77,130 @@
         #menu-btn.open .bar:nth-child(2) { opacity: 0; transform: translateX(-50%) scaleX(0); }
         #menu-btn.open .bar:nth-child(3) { top: 15px; transform: translateX(-50%) rotate(-45deg); }
         #menu-btn.scrolled { top: 18px; }
+
     </style>
 </head>
 <body class="bg-bgPrimary text-neutral-800">
 
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 text-white">
+    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-6 px-6 md:px-12 text-white">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="" class="font-serif text-2xl tracking-tight uppercase z-50">LakeVilla</a>
-            
-            <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+            <a href="" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
                 <a href="#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
-                <a href="#residence" class="hover:text-accentSecondary transition-colors">La Residencia</a>
-                <a href="#guide" class="hover:text-accentSecondary transition-colors">Guía Local</a>
-                <a href="#gallery" class="hover:text-accentSecondary transition-colors">Galería</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 <a href="#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <!-- GUÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GUÍA TURÍSTICA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full right-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[200px] border border-neutral-100">
+                            <a href="turismo.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-base"></iconify-icon> Turismo
+                            </a>
+                            <a href="gastronomia.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-base"></iconify-icon> Gastronomía
+                            </a>
+                            <a href="entretenimiento.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-base"></iconify-icon> Entretenimiento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
             </div>
-
         </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:0; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
     </nav>
 
-    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-    </button>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/95 z-[60] flex flex-col items-center justify-center gap-8 text-white opacity-0 pointer-events-none transition-all duration-500">
+    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
         <a href="#home" class="font-serif text-4xl m-link">Inicio</a>
-        <a href="#residence" class="font-serif text-4xl m-link">La Residencia</a>
-        <a href="#guide" class="font-serif text-4xl m-link">Guía</a>
-        <a href="#gallery" class="font-serif text-4xl m-link">Galería</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
         <a href="#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <!-- Guía accordion -->
+        <div class="text-center">
+            <button id="guide-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Guía Turística <iconify-icon id="guide-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="guide-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-4 pt-5">
+                    <a href="turismo.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-xl"></iconify-icon>Turismo
+                    </a>
+                    <a href="gastronomia.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-xl"></iconify-icon>Gastronomía
+                    </a>
+                    <a href="entretenimiento.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-xl"></iconify-icon>Entretenimiento
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
     </div>
 
-    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
-        <img src="images/hero.webp" class="absolute inset-0 w-full h-full object-cover">
+<header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234657/WhatsApp_Image_2023-02-18_at_6.37.28_PM_-_copia_sntivk.jpg" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-black/40"></div>
         <div class="relative z-10 text-center text-white px-6 reveal">
             <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Villa Carlos Paz</span>
@@ -117,7 +208,8 @@
             <a href="#residence" class="bg-white text-neutral-900 px-10 py-4 rounded-full font-bold uppercase text-[10px] tracking-widest hover:bg-accentPrimary hover:text-white transition-all shadow-xl">Descubrir Lake Villa</a>
         </div>
     </header>
-<section id="residence" class="py-16 md:py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+<section id="residence" class="bg-bgPrimary py-16 md:py-24 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-10 relative z-10">
+    <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         
         <div class="reveal order-2 lg:order-1">
@@ -133,56 +225,56 @@
                     <iconify-icon icon="solar:bed-bold" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">3 dormitorios + 1 loft</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Espacios amplios</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Espacios amplios</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="solar:bath-bold" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">4 baños</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Totalmente equipados</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Totalmente equipados</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="mdi:pool" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">2 piletas (Int/Ext)</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">relax</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">relax</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="solar:garage-bold" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">Garage techado</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Para 4 vehículos</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Para 4 vehículos</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="solar:wi-fi-router-bold" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">Conexión Wi-Fi</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Alta velocidad</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Alta velocidad</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">2 cocinas</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Incluye asadores a gas</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Incluye asadores a gas</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="mdi:barbecue" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">2 Quinchos</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Interior y Exterior</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Interior y Exterior</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <iconify-icon icon="mdi:hot-tub" class="text-2xl text-[#8DC0D1]"></iconify-icon>
                     <div>
                         <h4 class="font-bold text-sm text-neutral-800">Jacuzzi y Sauna</h4>
-                        <p class="text-[11px] text-neutral-500 uppercase tracking-wider">Unico en la zona</p>
+                        <p class="text-[11px] text-neutral-700 uppercase tracking-wider">Unico en la zona</p>
                     </div>
                 </div>
             </div>
@@ -198,21 +290,22 @@
 
         <div class="reveal order-1 lg:order-2">
             <div class="relative group">
-                <div class="absolute -inset-4  rounded-[3.5rem] -z-10 transition-transform group-hover:scale-105 duration-500"></div>
+                <div class="absolute -inset-4 rounded-[3.5rem] -z-10 transition-transform group-hover:scale-105 duration-500"></div>
                 
-                <img src="images/residencia-exterior.webp"
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773239942/ChatGPT_Image_11_mar_2026_11_35_17_a.m._jzqdxz.png"
                      alt="Lake Villa Exterior"
                      class="w-full h-[400px] md:h-[600px] object-cover rounded-[3rem] shadow-2xl">
             </div>
         </div>
 
     </div>
+    </div>
 </section>
 <section class="py-24 px-6 relative overflow-hidden">
         <div class="max-w-7xl mx-auto">
             <div class="bg-neutral-900 rounded-[4rem] overflow-hidden relative shadow-2xl flex flex-col lg:flex-row items-center border border-white/5">
                 <div class="lg:w-1/2 h-[400px] lg:h-[650px] w-full relative overflow-hidden">
-                    <img src="images/reservar-bg.webp" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-1000">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234619/IMG-20230207-WA0056_sejfdv.png" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
                     <div class="absolute inset-0 bg-gradient-to-r from-transparent to-neutral-900 hidden lg:block"></div>
                 </div>
 
@@ -221,8 +314,8 @@
                     <h2 class="font-serif text-4xl lg:text-6xl text-white mb-10 leading-tight">Vive la experiencia <span class="italic text-accentSecondary">Lake Villa</span></h2>
                     <p class="text-neutral-400 text-lg mb-14 leading-relaxed font-light">Asegura tu fecha, la mejor vista de Carlos Paz te está esperando.</p>
 
-                    <a href="https://www.airbnb.com.ar/rooms/1682812961281706131?check_in=2026-05-19&check_out=2026-05-24&guests=1&adults=1&s=67&unique_share_id=e1fcb859-941d-4897-8c19-caf937652890" target="_blank" class="inline-flex items-center gap-3 sm:gap-4 bg-[#FF5A5F] hover:bg-white hover:text-neutral-900 text-white px-8 sm:px-12 py-5 sm:py-6 rounded-full font-bold uppercase tracking-widest text-[11px] whitespace-nowrap transition-all duration-500 group shadow-2xl">
-                        <iconify-icon icon="logos:airbnb-icon" class="text-2xl"></iconify-icon>
+                    <a href="https://www.airbnb.com.ar/rooms/1682812961281706131?check_in=2026-05-19&check_out=2026-05-24&guests=1&adults=1&s=67&unique_share_id=e1fcb859-941d-4897-8c19-caf937652890" target="_blank" class="inline-flex items-center gap-3 sm:gap-4 bg-white text-neutral-900 hover:bg-accentPrimary hover:text-white hover:scale-105 px-8 sm:px-12 py-5 sm:py-6 rounded-full font-bold uppercase tracking-widest text-[11px] whitespace-nowrap transition-all duration-500 shadow-xl hover:shadow-accentPrimary/30">
+                        <iconify-icon icon="logos:airbnb-icon" class="text-xl grayscale group-hover:grayscale-0 transition-all"></iconify-icon>
                         Reservar en Airbnb
                         <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-2 transition-transform"></iconify-icon>
                     </a>
@@ -230,338 +323,11 @@
             </div>
         </div>
     </section>
-    <section id="guide" class="bg-white py-24 md:py-32 px-6 lg:px-12 rounded-t-[3rem] md:rounded-t-[5rem] shadow-sm relative z-20">
-        <div class="max-w-7xl mx-auto">
-            
-            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
-                <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Guía Turística</span>
-                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800">Villa Carlos Paz </h2>
-            </div>
-
-            <div class="mb-32">
-                <div class="flex items-center gap-6 mb-12 reveal">
-                    <h3 class="font-serif text-3xl text-neutral-800 whitespace-nowrap">Resto & Bares</h3>
-                    <div class="h-px bg-neutral-100 w-full"></div>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-500">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/bravo-cafe.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas, cenas y almuerzos</span>
-                            <h4 class="font-serif text-2xl mb-4">Bravo Café</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Bravo Café es un café en Villa Carlos Paz que ofrece café de especialidad, pastelería artesanal y un ambiente moderno ideal para disfrutar un buen momento.</p>
-                            <a href="https://maps.app.goo.gl/8xwWvLpuJAP3yLvM9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/bravocafe.bistro/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/chill-lake-bar.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Bar & Restaurante</span>
-                            <h4 class="font-serif text-2xl mb-4">Chill Lake Bar</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Chill Lake Bar es un bar en Villa Carlos Paz con vista al lago, ideal para disfrutar tragos, música y un ambiente relajado junto al agua.</p>
-                            <a href="https://maps.app.goo.gl/LkCwEwSttzubXm8o9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/chill.lakebar/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/eleton.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Restaurante</span>
-                            <h4 class="font-serif text-2xl mb-4">Eleton Restó & Grill</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">De la mañana a la noche, te estaremos esperando en nuestro cálido Restaurant para que puedas disfrutar de menús deliciosos junto a quienes más quieras.
-
-                                Desayunos, almuerzos, meriendas, cenas y aperitivos en un entorno que equilibra naturaleza y urbanismo.</p>
-                            <a href="https://maps.app.goo.gl/G9xtMEGM95KqEhpC7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/eletonresto/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/argumento-nautico.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Restaurante</span>
-                            <h4 class="font-serif text-2xl mb-4">Argumento Náutico</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">La experiencia de venir es el Argumento...
-                            Los invitamos a descubrir nuestra propuesta gastronómica ubicada en el Club Motonáutico de Villa Carlos Paz.</p>
-                            <a href="https://maps.app.goo.gl/dtpBY6v8YkmDeRXQ9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/argumentonautico/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/la-pulperia.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Restaurante</span>
-                            <h4 class="font-serif text-2xl mb-4">La Pulpería</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">La Pulpería es un restaurante en Villa Carlos Paz que ofrece comida tradicional argentina, parrilla y un ambiente rústico ideal para disfrutar en familia o con amigos.</p>
-                            <a href="https://maps.app.goo.gl/St1H7skMrPgZk5tX6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/lapulperiavcp/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/club-montebello.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas, cenas y almuerzos</span>
-                            <h4 class="font-serif text-2xl mb-4">Club Montebello</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Club Montebello Resto Bar es un resto bar en Villa Carlos Paz que combina gastronomía, tragos y música para disfrutar de la noche con amigos y con unas de las mejores vistas a Carlos Paz. </p>
-                            <a href="https://maps.app.goo.gl/FGkxtEEVL4DAchPf9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/clubmontebello/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-
-                
-                </div>
-            </div>
-            
-
-            <div class="mb-32">
-                <div class="flex items-center gap-6 mb-12 reveal">
-                    <h3 class="font-serif text-3xl text-neutral-800 whitespace-nowrap">Café & Merienda</h3>
-                    <div class="h-px bg-neutral-100 w-full"></div>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/mr-coffee.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Especialidad</span>
-                            <h4 class="font-serif text-2xl mb-4">Mr. Coffee</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">No hacemos café en serie, hacemos café en serio.
-                                Cafetería de especialidad y pastelería
-                            </p>
-                            <a href="https://maps.app.goo.gl/vno1SqqPhDDvSobG6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/mrcoffeevcp/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/achalay-cafe.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas</span>
-                            <h4 class="font-serif text-2xl mb-4">Achalay Cafe</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Achalay Café es un café en Villa Carlos Paz que ofrece café de especialidad, opciones dulces y saladas, y un ambiente cálido ideal para desayunar o merendar.</p>
-                            <a href="https://maps.app.goo.gl/tdAXt4nGKHKxKoNj8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/achalaycafe/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/margarita.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas & Cafetería</span>
-                            <h4 class="font-serif text-2xl mb-4">Margarita</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Meriendas gigantes frente a la costanera de Carlos Paz. Esta casa se convirtió en una de las cafeterías más visitadas de la Villa.</p>
-                            <a href="https://maps.app.goo.gl/RU4Zw5Qo16ZiAUaB9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/margarita.teycafe/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/qala-caffe.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas</span>
-                            <h4 class="font-serif text-2xl mb-4">Qala Caffè</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Café de Especialidad. Panadería masa madre y laminados, producción propia.</p>
-                            <a href="https://maps.app.goo.gl/sW2FWf5P5sPjj3ne6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="http://instagram.com/qalacaffe/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                    <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl transition-all ">
-                        <div class="sm:w-2/5 h-64 sm:h-auto overflow-hidden">
-                            <img src="images/terra-firma.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                        </div>
-                        <div class="p-10 sm:w-3/5 flex flex-col justify-center">
-                            <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Meriendas & Resto</span>
-                            <h4 class="font-serif text-2xl mb-4">Terra Firma</h4>
-                            <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Terra Firma Hotel & Restó es un hotel boutique de estilo medieval en Villa Carlos Paz que cuenta con restaurante y bar abiertos al público, donde se pueden disfrutar platos de cocina argentina, parrilla y opciones mediterráneas en un ambiente único.</p>
-                            <a href="https://maps.app.goo.gl/YXfQ5dK6Upos4qPX8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">VER EN MAPAS ↗</a>
-                            <a href="https://www.instagram.com/terrafirma.ar/" target="_blank"
-                            class="text-neutral-500 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 mt-3 hover:text-[#D9A384] transition">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-                            </svg>
-
-                                VER EN INSTAGRAM
-                                </a>
-                        </div>
-                    </div>
-                   
-                </div>
-            </div>
-
-            
-    <div class="flex items-center gap-6 mb-12 reveal">
-        <h3 class="font-serif text-3xl text-neutral-800 whitespace-nowrap">Aventura y Paisajes</h3>
-        <div class="h-px bg-neutral-100 w-full"></div>
-    </div>
-    
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        
-        <div class="reveal group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl">
-            <img src="images/cerro-cruz.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end">
-                <h4 class="text-white font-serif text-2xl mb-4 uppercase tracking-tighter">Cerro de la Cruz</h4>
-                <a href="https://maps.app.goo.gl/w738pvvUELg8Bbm2A" target="_blank" class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2">UBICACIÓN <iconify-icon icon="solar:map-point-linear"></iconify-icon></a>
-            </div>
-        </div>
-
-        <div class="reveal group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl">
-            <img src="images/embudo-san-roque.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-            <div class="absolute inset-0 bg-gradient-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end">
-                <h4 class="text-white font-serif text-2xl mb-4 uppercase tracking-tighter">Embudo | Dique "San Roque"</h4>
-                <a href="https://maps.app.goo.gl/mh97NG9e1KLyzm62A" target="_blank" class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2">UBICACIÓN <iconify-icon icon="solar:map-point-linear"></iconify-icon></a>
-            </div>
-        </div>
-
-        <div class="reveal group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl">
-            <img src="images/mirador-altas-cumbres.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end">
-                <h4 class="text-white font-serif text-2xl mb-4 uppercase tracking-tighter">Mirador nuevo camino Altas Cumbres</h4>
-                <a href="https://maps.app.goo.gl/dgikqVVLtXQLo2oN7" target="_blank" class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2">UBICACIÓN <iconify-icon icon="solar:map-point-linear"></iconify-icon></a>
-            </div>
-        </div>
-
-    <div class="reveal group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl">
-            <img src="images/tio-joe-beach.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end">
-                <h4 class="text-white font-serif text-2xl mb-4 uppercase tracking-tighter">Tio Joe Beach</h4>
-                <a href="https://maps.app.goo.gl/WweHARNMoHjQJHzh6" target="_blank" class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2">UBICACIÓN <iconify-icon icon="solar:map-point-linear"></iconify-icon></a>
-            </div>
-        </div>
-
-    </div>
-</div>
-               
-        </div>
-    </section>
-
-    
-
-    <section id="gallery" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div class="text-center mb-20 reveal">
-            <h2 class="font-serif text-4xl text-neutral-800 italic mb-4">Galería de Momentos</h2>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1778712134/IMG-20230207-WA0071_wyfy59.png" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/galeria-7.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/reservar-bg.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/galeria-3.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-200">
-            <img src="images/galeria-6.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/galeria-2.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-100">
-            <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1778712235/IMG-20230207-WA0082_cyonhb.png" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1778712206/IMG-20230207-WA0048_tglfhi.png" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1778712222/IMG-20230207-WA0069_tmm1bs.png" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/galeria-4.webp" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-            <img src="images/galeria-1.webp" class="w-full h-72 object-cover rounded-[2rem] reveal">
-            <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1778712067/0ed5e615-17aa-4ff9-ba3a-d68a8be6f153_ou5b5d.jpg" class="w-full h-72 object-cover rounded-[2rem] reveal delay-300">
-        </div>
-    </section>
-
     <footer id="contact" class="bg-neutral-900 text-white pt-32 pb-16 px-6">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 mb-32">
             <div class="reveal">
                 <h2 class="font-serif text-5xl mb-10 italic">Contáctanos</h2>
-                <p class="text-neutral-400 text-xl mb-12 font-light">Estamos a disposición de lo que necesites</p>
+                <p class="text-neutral-700 text-xl mb-12 font-light">Estamos a disposición de lo que necesites</p>
                 <div class="space-y-8">
                     <p class="flex items-center gap-6 group cursor-pointer">
                         <span class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-accentPrimary transition-colors">
@@ -605,70 +371,52 @@
     </form>
 </div>
 </div>
-        </div>
+        
         <div class="max-w-7xl mx-auto pt-16 border-t border-white/5 text-center text-neutral-600 text-[10px] tracking-[0.3em] uppercase">
             © 2026 Lake Villa - Córdoba, Argentina.
         </div>
     </footer>
 
     <script>
-        // Efecto Navbar al hacer Scroll
-        const nav = document.getElementById('navbar');
+        // Navbar scroll effect
+        const nav     = document.getElementById('navbar');
         const menuBtn = document.getElementById('menu-btn');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 100) {
-                nav.classList.add('bg-neutral-900/95', 'backdrop-blur-md', 'py-4');
-                nav.classList.remove('py-6');
-                menuBtn.classList.add('scrolled');
+                nav.classList.add('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='1'; document.getElementById('greca-band').classList.replace('opacity-0','opacity-100');
+                nav.classList.remove('py-6'); menuBtn.classList.add('scrolled');
             } else {
-                nav.classList.remove('bg-neutral-900/95', 'backdrop-blur-md', 'py-4');
-                nav.classList.add('py-6');
-                menuBtn.classList.remove('scrolled');
+                nav.classList.remove('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='0'; document.getElementById('greca-band').classList.replace('opacity-100','opacity-0');
+                nav.classList.add('py-6'); menuBtn.classList.remove('scrolled');
             }
         });
-
-        // Menú Móvil
+        // Mobile menu
         const mobileMenu = document.getElementById('mobile-menu');
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('open');
-            menuBtn.classList.toggle('open');
-        });
-        document.querySelectorAll('.m-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-                menuBtn.classList.remove('open');
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('open');
+            if (isOpen) { mobileMenu.classList.remove('open'); menuBtn.classList.remove('open'); document.body.style.overflow = ''; }
+            else { mobileMenu.classList.add('open'); menuBtn.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+        // Accordions
+        function makeAccordion(btnId, subId, arrowId) {
+            const btn = document.getElementById(btnId);
+            const sub = document.getElementById(subId);
+            const arr = document.getElementById(arrowId);
+            if (!btn || !sub) return;
+            btn.addEventListener('click', () => {
+                const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+                sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+                if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
             });
-        });
-
-        // Observer para animaciones (Reveal)
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
-        }, { threshold: 0.1 });
+        }
+        makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+        makeAccordion('guide-toggle',   'guide-submenu',   'guide-arrow');
+        // Reveal
+        const observer = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('active'); }); }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     </script>
-    <div class="fixed z-[100] bottom-6 right-6 lg:bottom-10 lg:right-10 flex items-center group">
-
-        <div class="bg-white text-neutral-800 px-6 py-3 rounded-l-full shadow-xl translate-x-8 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out hidden lg:block border-y border-l border-neutral-100">
-            <p class="text-[10px] font-bold uppercase tracking-[0.2em]">¿Tenes consultas? ¡Escríbinos!</p>
-        </div>
-
-        <a href="https://wa.me/message/R22YHZNUK776J1"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="relative bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center w-16 h-14 lg:w-24 lg:h-24 overflow-visible"
-           aria-label="Contactar por WhatsApp">
-
-            <iconify-icon icon="logos:whatsapp-icon" class="text-3xl lg:text-5xl z-10"></iconify-icon>
-
-            <span class="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25"></span>
-        </a>
-
-        <div class="absolute -top-10 right-0 bg-white text-neutral-800 px-3 py-1 rounded-lg shadow-lg lg:hidden border border-neutral-100">
-        <p class="text-[9px] font-bold uppercase tracking-tighter">¿Tenés una duda? Escribinos</p>
-            <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45"></div>
-        </div>
-    </div>
+    
 </body>
 </html>

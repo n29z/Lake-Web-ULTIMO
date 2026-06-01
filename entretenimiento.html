@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entretenimiento — Lake Villa | Villa Carlos Paz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans:['Inter','sans-serif'], serif:['Playfair Display','serif'] },
+                    colors: { bgPrimary:'#F1D8BB', accentPrimary:'#8DC0D1', accentSecondary:'#D9A384', cardBg:'#FAF3EA' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing:antialiased; }
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        #mobile-menu.open { opacity:1; pointer-events:auto; }
+        #menu-btn { background:transparent; border:0; padding:0; cursor:pointer; outline:none; top:26px; transition:top 0.3s ease; position:fixed; }
+        #menu-btn:focus { outline:none; }
+        #menu-btn .bar { position:absolute; left:50%; width:24px; height:2.5px; background:#fff; border-radius:2px; transform:translateX(-50%); transition:transform 0.4s cubic-bezier(0.65,0,0.35,1), top 0.4s cubic-bezier(0.65,0,0.35,1), opacity 0.2s ease; }
+        #menu-btn .bar:nth-child(1) { top:9px; }
+        #menu-btn .bar:nth-child(2) { top:15px; }
+        #menu-btn .bar:nth-child(3) { top:21px; }
+        #menu-btn.open .bar:nth-child(1) { top:15px; transform:translateX(-50%) rotate(45deg); }
+        #menu-btn.open .bar:nth-child(2) { opacity:0; transform:translateX(-50%) scaleX(0); }
+        #menu-btn.open .bar:nth-child(3) { top:15px; transform:translateX(-50%) rotate(-45deg); }
+        #menu-btn.scrolled { top:18px; }
+        .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+
+    </style>
+</head>
+<body class="bg-bgPrimary text-neutral-800">
+
+<!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-6 px-6 md:px-12 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+                <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <!-- GUÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 text-accentPrimary cursor-default">
+                        GUÍA TURÍSTICA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full right-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[200px] border border-neutral-100">
+                            <a href="turismo.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-base"></iconify-icon> Turismo
+                            </a>
+                            <a href="gastronomia.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-base"></iconify-icon> Gastronomía
+                            </a>
+                            <a href="entretenimiento.html" class="flex items-center gap-3 px-5 py-3.5 bg-bgPrimary/60 text-neutral-900 font-black border-l-2 border-accentPrimary text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-base"></iconify-icon> Entretenimiento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
+            </div>
+        </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:0; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
+    </nav>
+
+
+    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
+        <a href="index.html#home" class="font-serif text-4xl m-link">Inicio</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <!-- Guía accordion -->
+        <div class="text-center">
+            <button id="guide-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Guía Turística <iconify-icon id="guide-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="guide-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-4 pt-5">
+                    <a href="turismo.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-xl"></iconify-icon>Turismo
+                    </a>
+                    <a href="gastronomia.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-xl"></iconify-icon>Gastronomía
+                    </a>
+                    <a href="entretenimiento.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-xl"></iconify-icon>Entretenimiento
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
+    </div>
+
+<!-- HERO -->
+<header class="relative h-[55vh] md:h-[70vh] flex items-end overflow-hidden">
+    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780172311/ChatGPT_Image_30_may_2026_05_18_22_p.m_depsg6.png" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/20"></div>
+    <div class="relative z-10 text-white px-8 md:px-20 pb-16 md:pb-28 reveal max-w-7xl w-full mx-auto">
+        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.35em] mb-5 block">¿Que hacer en Carlos Paz?</span>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 leading-[1.05]">Entretenimiento, Recreación<br><span class="italic">& Noche</span></h1>
+        <p class="text-white/60 text-lg md:text-xl font-light max-w-md leading-relaxed">Planes, actividades y eventos para disfrutar todo el trayecto del día y la noche.</p>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="bg-bgPrimary border-y border-neutral-400/30 py-5 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-700">
+            <a href="index.html" class="hover:text-accentPrimary transition-colors">Lake Villa</a>
+            <span class="text-neutral-200">/</span>
+            <span class="text-neutral-700">Entretenimiento</span>
+        </div>
+        <div class="flex gap-6">
+            <a href="turismo.html" class="text-[10px] font-bold uppercase tracking-widest text-neutral-700 hover:text-accentPrimary transition-colors flex items-center gap-2">
+                <iconify-icon icon="solar:routing-bold"></iconify-icon> Turismo
+            </a>
+            <a href="gastronomia.html" class="text-[10px] font-bold uppercase tracking-widest text-neutral-700 hover:text-accentSecondary transition-colors flex items-center gap-2">
+                <iconify-icon icon="solar:chef-hat-minimalistic-bold"></iconify-icon> Gastronomía
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- DISCOS & CLUBS -->
+<section class="bg-bgPrimary py-20 md:py-28 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Cultura & Shows</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800 leading-tight">Teatros &<br><span class="italic text-accentSecondary">Espectáculos</span></h2>
+                <p class="text-neutral-700 text-base max-w-sm leading-relaxed">Carlos Paz es la capital nacional del teatro. En temporada alta hay más de 30 obras en cartel.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780095624/av_imagen_suk0uk.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Teatro Popular</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Teatro Luxor</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">El gigante de la avenida Libertad y la sala más moderna de Carlos Paz. Con infraestructura de nivel internacional, su escenario recibe las grandes producciones y comedias de la temporada. Una cita obligada para vivir el brillo de la noche serrana.</p>
+                    <a href="https://maps.app.goo.gl/Q6sYAkXq6tHWfT9k8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.1s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780095848/SaveClip.App_622020851_18104000758769810_770222844212093179_n_wgnpjp.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Carlos Paz</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Teatro Holiday</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un clásico indiscutido ubicado en pleno corazón de la peatonal de Carlos Paz. Cuenta con múltiples salas que albergan una variada propuesta de comedias, stand up y shows revisteriles, consolidándose como el punto clave del entretenimiento nocturno familiar.</p>
+                    <a href="https://maps.app.goo.gl/y7hhfwZPvHwjvbYx9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.2s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780096202/474607936_1117050716782913_3611435391409730128_n_ij9qjc.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">SHOWS & COMEDIA · CENTRO</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Teatro Melos</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una de las salas más imponentes y elegantes de la villa. Ubicado a metros de la peatonal, destaca por su moderna infraestructura y una cartelera de primer nivel que reúne a los elencos más convocantes del país. Un imperdible de la noche carlospacense.</p>
+                    <a href="https://maps.app.goo.gl/STcsegcokhsPjf977" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780096001/preocupan-los-empleos-en-los-casinos-de-entre-rios-900x600-1_o0nuov.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Espectáculos Nocturnos</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Casino de Carlos Paz</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">El casino de la ciudad ofrece shows en vivo, ruletas y slots en un ambiente nocturno muy animado. Una opción de entretenimiento diferente para la noche.</p>
+                    <a href="https://maps.app.goo.gl/d1V7WjZ3tChoEVZd6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white py-20 md:py-28 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Adrenalina & Diversión</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800 leading-tight">Actividades<br><span class="italic text-accentSecondary">Recreativas</span></h2>
+                <p class="text-neutral-700 text-base max-w-sm leading-relaxed">Para los que buscan algo más que la reposera. Acción y diversión para toda la familia.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780096363/karting-pro-racing-park_p99hcj.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Velocidad</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Pro Racing Park</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Complejo de kartings profesionales e inflables gigantes en el ingreso a la villa. Cuenta con una pista asfaltada y totalmente iluminada para correr carreras tanto de día como de noche. Un plan ideal de velocidad y adrenalina para competir con amigos o disfrutar en familia.</p>
+                    <a href="https://maps.app.goo.gl/TsaG9yath1Fxte8aA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.1s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780096675/486609059_1061429046016956_3644386085247245661_n_dlzytl.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">PARQUE TEMÁTICO · 10 min de Carlos Paz</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Peko's Multiparque</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un tradicional complejo recreativo a minutos de Carlos Paz. Ofrece una gran variedad de atracciones mecánicas, shows en vivo, un jardín botánico, laberintos y un serpentario. Un espacio pensado para pasar un día completo de entretenimiento y paseos en familia.</p>
+                    <a href="https://maps.app.goo.gl/t27MQXtYwdeFhrjW9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.2s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780097047/Clipboard06-1024x600_sytfte.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">ESTRATEGIA & ACCIÓN · AUTOPISTA</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Paintball Pro Racing</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un campo de combate táctico ubicado dentro del predio deportivo en el ingreso a la villa. Cuenta con escenarios equipados con obstáculos e iluminación artificial para jugar partidas tanto de día como de noche. Un plan de estrategia y adrenalina pensado para competir en equipos o con amigos.</p>
+                    <a href="https://maps.app.goo.gl/QMPQ93HPGVsJ1ier5" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780097110/SaveClip.App_526672543_18314843740242515_7615907841927633770_n_axmfgn.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">AVENTURA & VISTAS · CENTRO SE</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Complejo Aerosilla</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un clásico indiscutido ubicado a pocas cuadras del centro de la villa. El ascenso en sillas permite sobrevolar el cordón montañoso hasta la cima, donde se encuentran miradores panorámicos, senderos y una confitería. El lugar ideal para combinar recreación de día y postales de la ciudad.</p>
+                    <a href="https://maps.app.goo.gl/PmG2inp4T2xocWuG9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780097310/8-39_nebjpt.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">NAVEGACIÓN & PASEO · COSTANERA</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Catamaranes Carlos Paz </h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">El clásico recorrido lacustre que parte desde la costanera (junto al Puente Uruguay). Ofrece una navegación guiada de dos horas por el Lago San Roque hasta el paredón del Dique, incluyendo servicios a bordo y un show musical de regreso. Una experiencia ideal para disfrutar del paisaje flotando entre las sierras.</p>
+                    <a href="https://maps.app.goo.gl/THWiGirwC3qiQdgS7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780097462/arquimides_dxr3ow.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">NAVEGACIÓN & RELAX · AV. ILLIA</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Crucero Arquimedes </h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una propuesta de navegación que zarpa desde la costanera de la villa (Av. Illia y Sion). El barco ofrece un paseo guiado y tranquilo por las aguas del Lago San Roque, ideal para contemplar la vista panorámica de las sierras y de la ciudad desde una perspectiva diferente.</p>
+                    <a href="https://maps.app.goo.gl/KMTYDhWzokfzUqo39" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780162576/Opera-HIelo01_ud7qt9.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">PATINAJE & DIVERSIÓN · AV. SAN MARTÍN</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Patinaje sobre hielo -  Opera Fun </h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">La única pista permanente de patinaje sobre hielo real de toda la provincia, ubicada dentro del centro comercial Opera Fun. Un espacio de recreación techado y climatizado que ofrece turnos de patinaje libre aptos para todas las edades y niveles. El plan ideal para divertirse a cualquier hora del día o de la noche.</p>
+                    <a href="https://maps.app.goo.gl/jpqAKQAeVrAbuqNq9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780162863/SaveClip.App_470696477_122138171930466780_6850617295709588353_n_hvko6t.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">BAR DE HIELO & EXPERIENCIA · COSTANERA</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">ICE BAR CARLOS PAZ  </h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un bar temático ubicado sobre la costanera del Lago San Roque que ofrece una experiencia a temperaturas bajo cero. La entrada incluye el préstamo de capas térmicas, acceso a salas con esculturas de hielo, barra libre de tragos y un sector de fotografías con efectos ópticos y murales 3D. Un plan diferente y entretenido para cortar la tarde o arrancar la noche.</p>
+                    <a href="https://maps.app.goo.gl/f85EfG6JpLG1Acpn7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780163226/SaveClip.App_475344562_18011647376677881_4233768904941635884_n_tqmxbt.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">ENTRETENIMIENTO INFANTIL · BARRIO JOSÉ MUÑOZ</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">La Jungla De Madagascar</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un espacio techado y climatizado ideal para el entretenimiento de los más chicos en la villa. Funciona como pelotero y salón de eventos infantiles, equipado con inflables, juegos interactivos, laberintos y áreas recreativas seguras. Un plan excelente para festejar cumpleaños o para que los niños se diviertan en los días de lluvia.</p>
+                    <a href="https://maps.app.goo.gl/zZxNbEjEdDzeUQdNA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780164385/ChatGPT_Image_30_may_2026_03_06_19_p.m_mgpez5.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">ILUSIÓN & RECREACIÓN · CENTRO SE</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">La Casa de Casper</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un tradicional paseo familiar ubicado a pocas cuadras del centro de la villa. Consiste en una visita guiada por una casa repleta de ilusiones ópticas, efectos especiales y salas diseñadas para desafiar visualmente la ley de gravedad. Una propuesta interactiva y entretenida pensada especialmente para el público infantil.</p>
+                    <a href="https://maps.app.goo.gl/5XFg6KL6LRNS25Sc6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780164672/unnamed_2_cf21x1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">INGENIO & DESAFÍO · BARRIO JOSÉ MUÑOZ</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Escape Room – Carlos Paz</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una experiencia de aventura física y mental donde los jugadores son encerrados en una habitación temática y deben resolver acertijos, descubrir pistas y descifrar enigmas para lograr escapar antes de que se agote el tiempo. Un plan ideal para desafiar el ingenio en grupos de amigos o en familia.</p>
+                    <a href="https://maps.app.goo.gl/ovJYA51YPYXUccEZA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-bgPrimary py-20 md:py-28 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Agua & Diversión</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800 leading-tight">Parques <br><span class="italic text-accentSecondary">Acuáticos</span></h2>
+                <p class="text-neutral-700 text-base max-w-sm leading-relaxed">Toboganes, piletas y atracciones de agua para los días más calurosos de la temporada.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780097614/Mundo-CocoGuana_hvivag.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">RECREACIÓN & PARQUE · AUTOPISTA</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Mundo Cocoguana</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un predio recreativo ubicado sobre la autopista que une Córdoba con Carlos Paz. Cuenta con piletas, toboganes acuáticos, tirolesa, canchas de fútbol y un sector gastronómico. Un espacio verde ideal para pasar el día al aire libre y disfrutar en familia o con amigos.</p>
+                    <a href="https://maps.app.goo.gl/xkWLda5kMGitXqns5" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.1s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780150606/ChatGPT_Image_30_may_2026_11_16_38_a.m_hthzri.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">DIVERSIÓN ACUÁTICA · RUTA 38</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Acuatiboggan</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un clásico parque acuático ubicado sobre el ingreso norte de la villa, camino a Bialet Massé. Cuenta con múltiples toboganes de agua de distintas alturas, piletas aptas para todas las edades y espacios verdes con sombra para pasar el día. Un plan ideal para refrescarse y divertirse en familia durante el verano.</p>
+                    <a href="https://maps.app.goo.gl/rnNuQocJKJsYPrzx5" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.2s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780161778/ChatGPT_Image_30_may_2026_02_22_47_p.m_ggzlpt.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">DIVERSIÓN ACUÁTICA · RUTA 38</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Aquaventure by CPH</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">El renovado parque acuático ubicado en el acceso norte de la villa. Ofrece grandes toboganes de agua sobre la ladera de la montaña, piscinas de distintas profundidades, áreas de relax con quinchos y un sector gastronómico con food trucks. Una propuesta fresca e ideal para disfrutar el verano en familia.</p>
+                    <a href="https://maps.app.goo.gl/trsMbKQZsEr2oF9w6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500" style="transition-delay:.3s border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780163071/parque-2_ynnqup.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">AVENTURA & NATURALEZA · CABALANGO</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4 text-neutral-900">Parque Crazy Donkey</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un complejo recreativo y de aventura ubicado en las afueras de la villa, camino a Cabalango. Ofrece actividades al aire libre como tirolesa, puentes colgantes, palestra de escalada, piletas con toboganes y un sector de juegos para chicos. Un espacio rodeado de sierras ideal para pasar una jornada activa en familia.</p>
+                    <a href="https://maps.app.goo.gl/ZvKTFYFFRq82aRwB9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-bgPrimary py-20 md:py-28 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Para la noche larga</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-6xl text-neutral-800 leading-tight">Discos &<br><span class="italic text-accentSecondary">Clubs</span></h2>
+                <p class="text-neutral-700 text-base md:text-lg max-w-sm leading-relaxed">Desde el histórico Keops hasta los boliches más modernos de la temporada.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group border border-neutral-100 shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779541542/keops-1_utulof.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Keops">
+                </div>
+                <div class="p-10 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentPrimary uppercase tracking-widest mb-3">Discoteca Icónica</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-neutral-900">Keops</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Una de las discotecas más icónicas de Carlos Paz y de Córdoba. Famosa por su estructura en forma de pirámide, grandes eventos, DJs invitados y fiestas masivas en verano.</p>
+                    <a href="https://maps.app.goo.gl/qpxHznRifduYHaddA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group border border-neutral-100 shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779542357/579293129_1313411170827513_8690232165578627259_n_sb0fjf.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Khalama">
+                </div>
+                <div class="p-10 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Fiestas Temáticas</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-neutral-900">Khalama Disco</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Muy popular entre los veraneantes. Reconocida por sus fiestas temáticas, ambiente veraniego y noches con mucha música y diversión.</p>
+                    <a href="https://maps.app.goo.gl/pQvfAMQNFgdeXrjc7" target="_blank" class="text-accentSecondary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group border border-neutral-100 shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779542502/574084700_1336487311510028_5313941578065501682_n_ud6luh.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Molino Rojo">
+                </div>
+                <div class="p-10 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentPrimary uppercase tracking-widest mb-3">Clásico Histórico</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-neutral-900">Molino Rojo</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un boliche histórico de Villa Carlos Paz. Conocido por su ambiente retro, música bailable y noches que se convirtieron en clásicos de la ciudad.</p>
+                    <a href="https://maps.app.goo.gl/PFrSYhXjbpeEQPWX8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group border border-neutral-100 shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779541324/ChatGPT_Image_23_may_2026_10_01_38_a.m_flagjh.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Zebra Club">
+                </div>
+                <div class="p-10 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Moderno & Urbano</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-neutral-900">Zebra Club</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Moderno y con mucha onda. Ambientación urbana, luces LED, música y fiestas nocturnas muy concurridas durante fines de semana y temporada.</p>
+                    <a href="https://maps.app.goo.gl/Kvzpbgg7MvRYMEGc8" target="_blank" class="text-accentSecondary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group border border-neutral-100 shadow-sm hover:shadow-[#D9A384]/30 md:col-span-2 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779542797/ARCHI_402462_qrz8r4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Zebra Beach">
+                </div>
+                <div class="p-10 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentPrimary uppercase tracking-widest mb-3">Sunsets & Lago</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-neutral-900">Zebra Beach</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Espacio al aire libre frente al lago en Villa Carlos Paz. Muy elegido para disfrutar atardeceres, tragos y encuentros con amigos durante la temporada de verano.</p>
+                    <a href="https://maps.app.goo.gl/Sxcrzk7z71zqurWr5" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-neutral-900 py-24 px-6 text-center rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-2xl mx-auto reveal">
+        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.3em] mb-6 block">Tu base de operaciones</span>
+        <h3 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Todo esto, desde <span class="italic text-accentSecondary">Lake Villa</span></h3>
+        <p class="text-neutral-400 text-lg mb-12 font-light leading-relaxed">Llegás, dejás las valijas y en minutos estás explorando lo mejor de Carlos Paz.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white text-neutral-900 hover:bg-accentPrimary hover:text-white hover:scale-105 px-8 sm:px-12 py-5 sm:py-6 rounded-full font-bold uppercase tracking-widest text-[11px] whitespace-nowrap transition-all duration-500 shadow-xl hover:shadow-accentPrimary/30">
+                <iconify-icon icon="logos:airbnb-icon" class="text-xl grayscale group-hover:grayscale-0 transition-all"></iconify-icon> Reservar en Airbnb
+            </a>
+            <a href="https://wa.me/message/R22YHZNUK776J1" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white hover:text-neutral-900 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[11px] transition-all duration-500 border border-white/20">
+                <iconify-icon icon="logos:whatsapp-icon" class="text-xl"></iconify-icon> Consultar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-neutral-900 border-t border-white/10 text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="font-serif text-2xl tracking-tight uppercase">LakeVilla</a>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+            <a href="turismo.html" class="hover:text-white transition-colors">Turismo</a>
+            <a href="gastronomia.html" class="hover:text-white transition-colors">Gastronomía</a>
+            <a href="entretenimiento.html" class="text-accentPrimary">Entretenimiento</a>
+            <a href="index.html#contact" class="hover:text-white transition-colors">Contacto</a>
+        </div>
+        <p class="text-neutral-600 text-[10px] tracking-[0.3em] uppercase">© 2026 Lake Villa</p>
+    </div>
+</footer>
+
+
+
+<script>
+    const nav     = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menu-btn');
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            nav.classList.add('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='1'; document.getElementById('greca-band').classList.replace('opacity-0','opacity-100');
+            nav.classList.remove('py-6');
+            menuBtn.classList.add('scrolled');
+        } else {
+            nav.classList.remove('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='0'; document.getElementById('greca-band').classList.replace('opacity-100','opacity-0');
+            nav.classList.add('py-6');
+            menuBtn.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle + scroll lock
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMenu() {
+        const isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+            mobileMenu.classList.remove('open');
+            menuBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            mobileMenu.classList.add('open');
+            menuBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+
+    // Generic accordion maker
+    function makeAccordion(btnId, subId, arrowId) {
+        const btn = document.getElementById(btnId);
+        const sub = document.getElementById(subId);
+        const arr = document.getElementById(arrowId);
+        if (!btn || !sub) return;
+        btn.addEventListener('click', () => {
+            const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+            sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+            if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
+        });
+    }
+    makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+    makeAccordion('guide-toggle',   'guide-submenu',   'guide-arrow');
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

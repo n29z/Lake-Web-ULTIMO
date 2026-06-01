@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomía — Lake Villa | Villa Carlos Paz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans:['Inter','sans-serif'], serif:['Playfair Display','serif'] },
+                    colors: { bgPrimary:'#F1D8BB', accentPrimary:'#8DC0D1', accentSecondary:'#D9A384', cardBg:'#FAF3EA' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing:antialiased; }
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+        #mobile-menu.open { opacity:1; pointer-events:auto; }
+        #menu-btn { background:transparent; border:0; padding:0; cursor:pointer; outline:none; top:26px; transition:top 0.3s ease; position:fixed; }
+        #menu-btn:focus { outline:none; }
+        #menu-btn .bar { position:absolute; left:50%; width:24px; height:2.5px; background:#fff; border-radius:2px; transform:translateX(-50%); transition:transform 0.4s cubic-bezier(0.65,0,0.35,1), top 0.4s cubic-bezier(0.65,0,0.35,1), opacity 0.2s ease; }
+        #menu-btn .bar:nth-child(1) { top:9px; }
+        #menu-btn .bar:nth-child(2) { top:15px; }
+        #menu-btn .bar:nth-child(3) { top:21px; }
+        #menu-btn.open .bar:nth-child(1) { top:15px; transform:translateX(-50%) rotate(45deg); }
+        #menu-btn.open .bar:nth-child(2) { opacity:0; transform:translateX(-50%) scaleX(0); }
+        #menu-btn.open .bar:nth-child(3) { top:15px; transform:translateX(-50%) rotate(-45deg); }
+        #menu-btn.scrolled { top:18px; }
+        .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+        .ig-icon path { d: path("M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"); }
+
+    </style>
+</head>
+<body class="bg-bgPrimary text-neutral-800">
+
+<!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-6 px-6 md:px-12 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+                <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <!-- GUÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 text-accentPrimary cursor-default">
+                        GUÍA TURÍSTICA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full right-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[200px] border border-neutral-100">
+                            <a href="turismo.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-base"></iconify-icon> Turismo
+                            </a>
+                            <a href="gastronomia.html" class="flex items-center gap-3 px-5 py-3.5 bg-bgPrimary/60 text-neutral-900 font-black border-l-2 border-accentPrimary text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-base"></iconify-icon> Gastronomía
+                            </a>
+                            <a href="entretenimiento.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-base"></iconify-icon> Entretenimiento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
+            </div>
+        </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:0; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
+    </nav>
+
+
+    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
+        <a href="index.html#home" class="font-serif text-4xl m-link">Inicio</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <!-- Guía accordion -->
+        <div class="text-center">
+            <button id="guide-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Guía Turística <iconify-icon id="guide-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="guide-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-4 pt-5">
+                    <a href="turismo.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-xl"></iconify-icon>Turismo
+                    </a>
+                    <a href="gastronomia.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-xl"></iconify-icon>Gastronomía
+                    </a>
+                    <a href="entretenimiento.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-xl"></iconify-icon>Entretenimiento
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
+    </div>
+
+<!-- HERO -->
+<header class="relative h-[55vh] md:h-[70vh] flex items-end overflow-hidden">
+    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780095030/ChatGPT_Image_29_may_2026_07_50_14_p.m_ugrk6n.png" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+    <div class="relative z-10 text-white px-8 md:px-20 pb-16 md:pb-28 reveal max-w-7xl w-full mx-auto">
+        <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.35em] mb-5 block">Gastronomía</span>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 leading-[1.05]">Sabores que<br><span class="italic">recordarás</span></h1>
+        <p class="text-white/65 text-lg md:text-xl font-light max-w-md leading-relaxed">Restaurantes, cafés y meriendas que hacen de Carlos Paz un destino gastronómico único.</p>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="bg-bgPrimary border-y border-neutral-400/30 py-5 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-700">
+            <a href="index.html" class="hover:text-accentPrimary transition-colors">Lake Villa</a>
+            <span class="text-neutral-200">/</span>
+            <span class="text-neutral-700">Gastronomía</span>
+        </div>
+        <div class="flex gap-6">
+            <a href="turismo.html" class="text-[10px] font-bold uppercase tracking-widest text-neutral-700 hover:text-accentSecondary transition-colors flex items-center gap-2">
+                <iconify-icon icon="solar:routing-bold"></iconify-icon> Turismo
+            </a>
+            <a href="entretenimiento.html" class="text-[10px] font-bold uppercase tracking-widest text-neutral-700 hover:text-accentSecondary transition-colors flex items-center gap-2">
+                <iconify-icon icon="solar:music-note-2-bold"></iconify-icon> Entretenimiento
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- RESTAURANTES -->
+<section class="bg-white py-20 md:py-32 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-16 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Para comer bien</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-6xl text-neutral-800 leading-tight">Restaurantes<br><span class="italic">& Sabores</span></h2>
+                <p class="text-neutral-700 text-base md:text-lg max-w-sm leading-relaxed">Desde parrilla tradicional hasta propuestas náuticas y gourmet con vista al lago.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+            <!-- Eleton -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773340518/25042024-_FAB7296-HDR_zi9uvk.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Eleton Restó">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Restaurante</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Eleton Restó & Grill</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">De la mañana a la noche en un entorno que equilibra naturaleza y urbanismo. Desayunos, almuerzos, meriendas, cenas y aperitivos con menús deliciosos.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/G9xtMEGM95KqEhpC7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                        <a href="https://www.instagram.com/eletonresto/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Argumento Náutico -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773340834/ARGUMENTO-ph-G-Viramonte-6256-02-22-1024x681_qjsvpw.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Argumento Náutico">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Restaurante Náutico</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Argumento Náutico</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Propuesta gastronómica exclusiva dentro del Club Motonáutico de Villa Carlos Paz. La experiencia de venir es el argumento.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/dtpBY6v8YkmDeRXQ9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                        <a href="https://www.instagram.com/argumentonautico/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- La Pulpería -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773341750/LaPulperia_Fachada_hbvwuj.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="La Pulpería">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Parrilla & Tradicional</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">La Pulpería</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Comida tradicional argentina y excelente parrilla en un ambiente rústico y cálido, ideal para disfrutar en familia o con amigos.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/St1H7skMrPgZk5tX6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                        <a href="https://www.instagram.com/lapulperiavcp/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terra Firma -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779397856/3dee8e8d_orty82.avif" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Terra Firma">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Hotel Boutique & Restó</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Terra Firma</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Hotel boutique de estilo medieval con restaurante y bar abiertos al público. Cocina argentina, parrilla y opciones mediterráneas en un ambiente único e irrepetible.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/YXfQ5dK6Upos4qPX8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                        <a href="https://www.instagram.com/terrafirma.ar/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Club Montebello -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773519324/484941290_1061297866041261_1543142263924946322_n_ahw0ip.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Club Montebello">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Resto Bar con Vista</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Club Montebello</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Resta Bar con una de las mejores vistas panorámicas de Carlos Paz. Combina gastronomía de calidad, cócteles y música para disfrutar la noche.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/FGkxtEEVL4DAchPf9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                        <a href="https://www.instagram.com/clubmontebello/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actitud Prado -->
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779486454/ActitudPrado_Fachada_t6jeiz.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">Moderno & Vista al Lago</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Actitud Prado</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Ambiente moderno con coctelería, sushi y comida urbana con vista al lago. El lugar ideal para una cena diferente con mucho estilo.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/Cs3GSEKnNCwoQwLC8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+             <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780174735/PizzeriaPopular-VillaCarlosPaz_Interior_feqlmu.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & RESTAURANTE · AV. ILLIA</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Pizzería Popular -Villa Carlos Paz</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Una reconocida y muy concurrida pizzería de la villa, famosa por sus pizzas gourmet cocinadas al horno de barro a la vista. El establecimiento ofrece una propuesta gastronómica descontracturada en un ambiente moderno y familiar.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/a43DJpcB66TPBgxv9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780175064/unnamed_1_htj20m.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & RESTOBAR · AV. ILLIA</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Kiwi GastroBar</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un moderno y muy concurrido restobar ubicado en el polo gastronómico de la villa. Ofrece una propuesta versátil que abarca desde opciones de cafetería y minutas para el día, hasta platos gourmet, tablas y una variada coctelería para la noche</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/1NUxoMNn15vEe5qd9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780175187/mercado-san-antonio-2-1024x682_gesskx.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & PASEO · BV. SARMIENTO</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Mercado San Antonio</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un moderno y atractivo mercado gastronómico que reúne múltiples propuestas culinarias, locales artesanales y comerciales en un solo lugar. El espacio destaca por su diseño arquitectónico y paisajístico, ofreciendo opciones que van desde cafetería, helados y productos frescos, hasta opciones de coctelería y platos rápidos para la noche.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/TvmQ1Bb3s8NJWbfo6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+             <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780175487/SaveClip.App_520234245_692830543810938_8181320214874464987_n_lnz4oz.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & PARRILLA · AV. SABATTINI</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">La Churrasquita</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Una de las parrilladas más tradicionales e históricas de la villa, reconocida por su especialidad en carnes asadas, cortes clásicos argentinos y el tradicional chivito serrano. El restaurante ofrece un ambiente rústico, familiar y ameno con porciones muy abundantes pensadas para compartir.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/493eJwd2mp4q1Trq5" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+              <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780181079/21f08470-6e25-44fd-b80c-420aadc13b7c.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & PARRILLA · AV. ILLIA</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Pueblo Mío</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un restaurante y parrillada de gran nivel culinario en la villa, reconocido por la excelente calidad de sus carnes asadas, pastas y platos tradicionales de la cocina argentina. El establecimiento combina un ambiente elegante y familiar con una destacada cava de vinos y una galería exterior que ofrece imponentes vistas panorámicas hacia el lago.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/N6tHrJWYQTSUsicU9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780176101/481050540_616167324902643_327599805492433826_n_d3ewm1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & PARRILLA · AV. ILLIA</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">La Parrilla del Lago</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un reconocido restaurante especializado en el clásico asado argentino, cabrito serrano y carnes a la estaca. Destaca por ofrecer una excelente relación precio-calidad, porciones abundantes y un ambiente familiar muy cálido y descontracturado.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/iDsCG2cfdaLRzej19" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780179534/unnamed_8_aqiedy.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & RESTAURANTE · BV. SARMIENTO</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Rancho Norte</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un cálido y muy recomendado restaurante de la villa, reconocido por su excelente propuesta de cocina casera y platos tradicionales argentinos. El establecimiento destaca por la calidad de sus minutas, carnes, pastas artesanales y opciones de parrilla, todo servido en porciones abundantes y con una esmerada atención familiar.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/AXkxaPMSsLdRUjGZA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780180085/41878364_1862960890435683_7909549306309246976_n_vc2uxn.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & RESTAURANTE · AV. URUGUAY</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Estilo Argentino</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un distinguido restaurante y bodegón de la villa que se define por su propuesta de "cocina de autor" con el auténtico sabor del hogar. El establecimiento destaca por su ambiente cálido, acogedor y cuidadosamente decorado, ofreciendo una carta que rinde homenaje a la gastronomía nacional</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/j57dD19BR9tTdTVt7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780180461/SaveClip.App_624826974_18145331644458844_6978536114922869781_n_ghhr0a.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Actitud Prado">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-3">GASTRONOMÍA & RESTAURANTE · BV. SARMIENTO</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-4">Ambrogio Restaurante</h3>
+                    <p class="text-sm text-neutral-600 mb-8 leading-relaxed">Un exclusivo restaurante gourmet de alta cocina y platos de autor, con una destacada trayectoria de más de 20 años en la villa. Funciona en una antigua y cálida casona serrana remodelada, ofreciendo una carta sofisticada que fusiona sabores mediterráneos e italianos con carnes e ingredientes locales de primer nivel.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/xqwurseLYE1qFf9JA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">VER EN MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+</section>
+
+<!-- CAFÉS & MERIENDAS -->
+<section class="bg-bgPrimary py-20 md:py-28 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-16 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Para el café y la tarde</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-6xl text-neutral-800 leading-tight">Cafés &<br><span class="italic">Meriendas</span></h2>
+                <p class="text-neutral-600 text-base md:text-lg max-w-sm leading-relaxed">Especialidad, pastelería artesanal y meriendas que se convirtieron en clásicos de la villa.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Bravo Café -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773335608/bravo_iparqr.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Bravo Café">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Café de Especialidad</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Bravo Café</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Café de especialidad, pastelería artesanal y ambiente moderno. Ideal para meriendas y almuerzos ligeros.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/8xwWvLpuJAP3yLvM9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://www.instagram.com/bravocafe.bistro/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mr. Coffee -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773341159/Mr-Coffee_1-cuadrado-1024x1024_fsvnnc.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Mr. Coffee">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Café de Especialidad</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Mr. Coffee</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">No hacemos café en serie, hacemos café en serio. Cafetería de especialidad y pastelería de excelencia.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/vno1SqqPhDDvSobG6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://www.instagram.com/mrcoffeevcp/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qala -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773522415/Qala-Cafe_2-cuadrado1-1024x613_tjpaq2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Qala Caffè">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Panadería Artesanal</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Qala Caffè</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Café de especialidad destacado por su panadería de masa madre y laminados de producción propia.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/sW2FWf5P5sPjj3ne6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://instagram.com/qalacaffe/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achalay -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773342089/_dsc4524-2_vtf4rk.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Achalay Cafe">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Desayunos & Meriendas</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Achalay Cafe</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Opciones dulces y saladas en un ambiente muy cálido. Ideal para disfrutar un buen desayuno serrano.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/tdAXt4nGKHKxKoNj8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://www.instagram.com/achalaycafe/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Margarita -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773342531/SaveClip.App_543662570_17900640927256390_6356904040429146392_n_uf8jwk.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Margarita">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Meriendas Gigantes</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Margarita</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Famosa por sus meriendas gigantes frente a la costanera. Una de las cafeterías más visitadas y queridas de la villa.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/RU4Zw5Qo16ZiAUaB9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://www.instagram.com/margarita.teycafe/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cande Pastelería -->
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779544565/unnamed_6_aezfre.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Cande Pastelería">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Pastelería</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Cande Pastelería</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Excelente pastelería con elaboración a la vista. Productos deliciosos, especialmente sus tortas. El café también sorprende.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/TTx7RSVF8WVZUWAr7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780174241/SaveClip.App_651545773_18094402052031431_7547753952265277439_n_dy5lqd.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Cande Pastelería">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & REGIONALES · BV. SARMIENTO</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">El Nazareno</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una emblemática fábrica y cafetería familiar de gran prestigio regional, famosa por la excelente calidad artesanal de sus alfajores, colaciones y especialidades de hojaldre. El establecimiento ofrece un espacio cálido y tradicional que combina la venta de sus reconocidos productos regionales con un completo servicio de cafetería. Una parada imperdible en la villa.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/z7eU8Hc1MsF8D1ie7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row bg-white rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <div class="sm:w-2/5 aspect-[4/3] sm:aspect-auto sm:h-full overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780174542/505458026_18482891446069580_3232034387177835898_n_y6kxbp.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Cande Pastelería">
+                </div>
+                <div class="p-8 sm:w-3/5 flex flex-col justify-center">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">PANADERIA DE ESPECIALIDAD</span>
+                    <h3 class="font-serif text-xl md:text-2xl mb-3">Panadería La Tasca</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una tradicional y muy concurrida panadería de la villa, reconocida por la excelente calidad y frescura de sus productos de elaboración diaria. Destaca por su amplia variedad de facturas, criollos, panes artesanales y opciones de pastelería fresca. Un punto de referencia diario para vecinos y turistas que buscan calidad artesanal y una atención ágil.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/8bz1xsTruVS5xPdC8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HELADERÍAS -->
+<section class="bg-[#EDF6F9] py-20 md:py-28 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Dulces paradas</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800 leading-tight">Heladerías &<br><span class="italic text-accentSecondary">Dulces</span></h2>
+                <p class="text-neutral-500 text-base max-w-sm leading-relaxed">Los mejores helados artesanales y dulces de Carlos Paz para cerrar el día con una sonrisa.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 border border-transparent hover:border-neutral-200">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780173329/unnamed_4_jepsfd.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Freddo Carlos Paz">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & HELADERÍA · AV. ILLIA</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">LEROMA – ɢᴇʟᴀᴛᴏ ᴅ' ᴇᴄᴄᴇʟʟᴇɴᴢᴀ</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una heladería artesanal premium de gran prestigio en la villa, destacada por su propuesta de gelato de alta escuela italiana y cafetería de especialidad. Elabora sus productos con materias primas seleccionadas, ofreciendo sabores innovadores y una cuidada presentación en un local moderno. Un punto de encuentro obligado sobre la costanera para los amantes de la buena gastronomía.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/afFbkSKUZapLV6oo6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 border border-transparent hover:border-neutral-200">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780173591/unnamed_5_ad45v9.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Chungo Carlos Paz">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & HELADERÍA</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">New York Helados - Café</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una reconocida heladería y cafetería de la villa que combina una amplia variedad de gustos artesanales con opciones de cafetería, tortas y milkshakes. El establecimiento destaca por su ambientación moderna y sus espacios al aire libre, consolidándose como un punto de encuentro clásico tanto para merendar por la tarde como para disfrutar de un postre a la noche frente a la costanera.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/gwpyYrv6uAkrjKEY7" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 border border-transparent hover:border-neutral-200">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780173829/SaveClip.App_370287632_192143817211064_7497649420620357709_n_am1prr.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Heladería Costanera">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & HELADERÍA</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">Aspen Helado Artesanal y Cafe</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una tradicional y muy concurrida heladería de la villa, reconocida por la excelente calidad de sus cremas heladas artesanales y su amplia variedad de sabores. Su sucursal en la costanera combina el servicio de helados con una atractiva propuesta de cafetería, ofreciendo amplios espacios interiores y mesas al aire libre ideales para disfrutar del paisaje frente al lago.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/Rhq2PANhHSMJEm9c6" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-500 ease-out hover:-translate-y-3 border border-transparent hover:border-neutral-200">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780174033/SaveClip.App_514737061_18066617141276378_7164207518338606162_n_jgg0uv.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Heladería Costanera">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & HELADERÍA</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">Heladería Bambino San Martín</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Una de las heladerías artesanales más tradicionales y reconocidas por el público local en la villa. Destaca por la excelente calidad y cremosidad de sus sabores clásicos, elaborados con recetas históricas, y una atención rápida. Una parada tradicional y estratégica sobre una de las arterias principales de acceso a la ciudad.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/WoL2DmJQC51hz1ga8" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BARES -->
+<section class="bg-white py-20 md:py-24 px-6 lg:px-12 rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal">
+            <span class="text-accentSecondary text-xs font-bold uppercase tracking-[0.2em] mb-4 block">Tragos & Ambiente</span>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-neutral-800 leading-tight">Bares &<br><span class="italic text-accentSecondary">Cantinas</span></h2>
+                <p class="text-neutral-700 text-base max-w-sm leading-relaxed">El equilibrio perfecto entre comer bien, tomar algo rico y disfrutar el ambiente de Carlos Paz.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentPrimary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773336528/SaveClip.App_588470879_1175725868000347_4782751202814961171_n_s2wh9x.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="Chill Lake Bar">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Bar con Vista al Lago</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">Chill Lake Bar</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Bar con vista al lago, ideal para disfrutar tragos, música y un ambiente súper relajado junto al agua. Una de las mejores vistas de Carlos Paz.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/LkCwEwSttzubXm8o9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                        <a href="https://www.instagram.com/chill.lakebar/" target="_blank" class="text-neutral-400 text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:text-accentSecondary transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5A3.75 3.75 0 0116.25 20h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm9.5 1.75a.75.75 0 100 1.5.75.75 0 000-1.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+                            INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779484651/ChatGPT_Image_22_may_2026_06_17_23_p.m_xr51qp.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="La Trampera Bar">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">Cócteles & Comida Urbana</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">La Trampera Bar</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Bar de cócteles con buena música y comida urbana. Trabajamos por orden de llegada. Abierto a partir de las 20:00 hs. Ambiente íntimo y propuesta diferente.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/e5WDzAXzMvWMpxHEA" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+             <div class="reveal flex flex-col bg-cardBg rounded-[2.5rem] overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-[#D9A384]/30 transition-all duration-300 transition-all duration-500 border border-transparent hover:border-white/60 hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-500 hover:shadow-accentSecondary/20">
+                <div class="w-full aspect-[4/3] sm:aspect-square md:aspect-video overflow-hidden">
+                    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780176594/ElBajo-RestoBar_Interior_tbwdeu.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out ease-in-out" alt="La Trampera Bar">
+                </div>
+                <div class="p-8 flex flex-col justify-start flex-1">
+                    <span class="text-[10px] font-bold text-accentSecondary uppercase tracking-widest mb-2">GASTRONOMÍA & RESTOBAR · AV. YRIGOYEN</span>
+                    <h3 class="font-serif text-2xl mb-3 text-neutral-900">El Bajo - Resto bar</h3>
+                    <p class="text-sm text-neutral-600 mb-6 leading-relaxed">Un moderno y muy concurrido restobar ubicado en el polo costanero de la villa, reconocido por su excelente ambiente para compartir entre amigos o en pareja. Ofrece una propuesta gastronómica muy variada que incluye picadas, hamburguesas gourmet, lomos y platos rápidos, complementados con una destacada barra de tragos y cervezas. Cuenta con un espacio amplio y una atractiva terraza exterior.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://maps.app.goo.gl/jobojH3LFj6wqK8A9" target="_blank" class="text-accentPrimary text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">MAPAS ↗</a>
+                    </div>
+                </div>
+            </div>
+
+           
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-neutral-900 py-24 px-6 text-center rounded-t-[3.5rem] md:rounded-t-[5rem] -mt-8 relative z-10">
+    <div class="max-w-2xl mx-auto reveal">
+        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.3em] mb-6 block">Tu base de operaciones</span>
+        <h3 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Todo esto, desde <span class="italic text-accentSecondary">Lake Villa</span></h3>
+        <p class="text-neutral-400 text-lg mb-12 font-light leading-relaxed">Llegás, dejás las valijas y en minutos estás explorando lo mejor de Carlos Paz.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white text-neutral-900 hover:bg-accentPrimary hover:text-white hover:scale-105 px-8 sm:px-12 py-5 sm:py-6 rounded-full font-bold uppercase tracking-widest text-[11px] whitespace-nowrap transition-all duration-500 shadow-xl hover:shadow-accentPrimary/30">
+                <iconify-icon icon="logos:airbnb-icon" class="text-xl grayscale group-hover:grayscale-0 transition-all"></iconify-icon> Reservar en Airbnb
+            </a>
+            <a href="https://wa.me/message/R22YHZNUK776J1" target="_blank"
+               class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white hover:text-neutral-900 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[11px] transition-all duration-500 border border-white/20">
+                <iconify-icon icon="logos:whatsapp-icon" class="text-xl"></iconify-icon> Consultar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-neutral-900 border-t border-white/10 text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="font-serif text-2xl tracking-tight uppercase">LakeVilla</a>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+            <a href="turismo.html" class="hover:text-white transition-colors">Turismo</a>
+            <a href="gastronomia.html" class="text-accentSecondary">Gastronomía</a>
+            <a href="entretenimiento.html" class="hover:text-white transition-colors">Entretenimiento</a>
+            <a href="index.html#contact" class="hover:text-white transition-colors">Contacto</a>
+        </div>
+        <p class="text-neutral-600 text-[10px] tracking-[0.3em] uppercase">© 2026 Lake Villa</p>
+    </div>
+</footer>
+
+
+
+<script>
+    const nav     = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menu-btn');
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            nav.classList.add('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='1'; document.getElementById('greca-band').classList.replace('opacity-0','opacity-100');
+            nav.classList.remove('py-6');
+            menuBtn.classList.add('scrolled');
+        } else {
+            nav.classList.remove('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='0'; document.getElementById('greca-band').classList.replace('opacity-100','opacity-0');
+            nav.classList.add('py-6');
+            menuBtn.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle + scroll lock
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMenu() {
+        const isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+            mobileMenu.classList.remove('open');
+            menuBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            mobileMenu.classList.add('open');
+            menuBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+
+    // Generic accordion maker
+    function makeAccordion(btnId, subId, arrowId) {
+        const btn = document.getElementById(btnId);
+        const sub = document.getElementById(subId);
+        const arr = document.getElementById(arrowId);
+        if (!btn || !sub) return;
+        btn.addEventListener('click', () => {
+            const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+            sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+            if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
+        });
+    }
+    makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+    makeAccordion('guide-toggle',   'guide-submenu',   'guide-arrow');
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
