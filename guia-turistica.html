@@ -38,6 +38,16 @@
         .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
         .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
 
+        /* Guía Turística: portada */
+        .guia-lineas path { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: guia-trazo 3.2s cubic-bezier(0.65,0,0.35,1) .3s forwards; }
+        .guia-lineas path:nth-child(2) { animation-delay: .6s; }
+        .guia-lineas path:nth-child(3) { animation-delay: .9s; }
+        .guia-lineas path:nth-child(4) { animation-delay: 1.2s; }
+        @keyframes guia-trazo { to { stroke-dashoffset: 0; } }
+        .guia-sello { animation: guia-giro 160s linear infinite; -webkit-mask-image: radial-gradient(circle closest-side, #000 96%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 96%, transparent 100%); }
+        @keyframes guia-giro { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .guia-lineas path { animation: none; stroke-dashoffset: 0; } .guia-sello { animation: none; } }
+
     </style>
 </head>
 <body class="bg-bgPrimary text-neutral-800">
@@ -125,12 +135,79 @@
     </div>
 
 <!-- HERO -->
-<header class="relative h-[55vh] md:h-[70vh] flex items-end overflow-hidden">
-    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234657/WhatsApp_Image_2023-02-18_at_6.37.28_PM_-_copia_sntivk.jpg" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-    <div class="relative z-10 text-white px-8 md:px-20 pb-16 md:pb-28 reveal max-w-7xl w-full mx-auto">
-        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.35em] mb-5 block">Guía Turística</span>
-        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 leading-[1.05]">Descubrí<br><span class="italic">Villa Carlos Paz</span></h1>
+<header class="guia-hero relative overflow-hidden bg-neutral-900 text-white pt-40 md:pt-52 pb-16 md:pb-20 px-6 lg:px-12">
+    <!-- luces de fondo -->
+    <div class="absolute -top-40 -right-40 w-[38rem] h-[38rem] rounded-full bg-accentPrimary/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-48 -left-40 w-[34rem] h-[34rem] rounded-full bg-accentSecondary/10 blur-3xl pointer-events-none"></div>
+    <!-- sello Lake Villa -->
+    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" alt="" aria-hidden="true"
+         class="guia-sello absolute right-[-9rem] md:right-[-4rem] top-24 md:top-16 w-[22rem] md:w-[36rem] opacity-[0.07] pointer-events-none select-none">
+    <!-- sierras y lago en línea -->
+    <svg class="guia-lineas absolute bottom-0 left-0 w-full h-40 md:h-56 pointer-events-none" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 150 C120 110 200 70 300 88 C390 104 430 52 540 46 C650 40 700 96 800 92 C900 88 960 30 1080 36 C1190 42 1250 100 1340 96 C1390 94 1420 86 1440 82" stroke="#D9A384" stroke-opacity=".45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        <path d="M0 172 C140 140 230 120 340 128 C450 136 520 100 640 102 C760 104 820 140 940 134 C1060 128 1130 96 1240 104 C1330 110 1400 128 1440 124" stroke="#D9A384" stroke-opacity=".25" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M0 192 C80 186 160 198 240 192 C320 186 400 198 480 192 C560 186 640 198 720 192 C800 186 880 198 960 192 C1040 186 1120 198 1200 192 C1280 186 1360 198 1440 192" stroke="#8DC0D1" stroke-opacity=".6" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        <path d="M0 206 C80 200 160 212 240 206 C320 200 400 212 480 206 C560 200 640 212 720 206 C800 200 880 212 960 206 C1040 200 1120 212 1200 206 C1280 200 1360 212 1440 206" stroke="#8DC0D1" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto reveal">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="h-px w-12 bg-accentPrimary"></span>
+            <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.35em]">Guía Turística</span>
+        </div>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.05] mb-8">Descubrí<br><span class="italic text-accentSecondary">Villa Carlos Paz</span></h1>
+        <p class="text-white/40 text-[10px] font-bold uppercase tracking-[0.35em] mb-16 md:mb-24">31°25′ S &nbsp;·&nbsp; 64°30′ O &nbsp;·&nbsp; Córdoba, Argentina</p>
+
+        <nav class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 pb-24 md:pb-32">
+            <a href="turismo.html" class="reveal group relative block h-44 md:h-56 rounded-[2rem] overflow-hidden border border-white/10 shadow-xl transition-all duration-500 ease-out hover:-translate-y-2 hover:border-white/25">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773523015/SaveClip.App_650922493_18040217084685729_8966876143117513235_n_joxf8g.webp" alt="Turismo" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+                <div class="relative h-full flex flex-col justify-between p-6 md:p-7">
+                    <span class="font-serif italic text-accentSecondary text-2xl">01</span>
+                    <div class="flex items-end justify-between gap-4">
+                        <div>
+                            <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-1 block">Sierras & lago</span>
+                            <span class="font-serif text-2xl md:text-3xl leading-tight">Turismo</span>
+                        </div>
+                        <span class="w-10 h-10 shrink-0 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-accentPrimary group-hover:border-accentPrimary transition-all duration-300">
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                        </span>
+                    </div>
+                </div>
+            </a>
+            <a href="gastronomia.html" class="reveal group relative block h-44 md:h-56 rounded-[2rem] overflow-hidden border border-white/10 shadow-xl transition-all duration-500 ease-out hover:-translate-y-2 hover:border-white/25" style="transition-delay:.1s">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773340834/ARGUMENTO-ph-G-Viramonte-6256-02-22-1024x681_qjsvpw.webp" alt="Gastronomía" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+                <div class="relative h-full flex flex-col justify-between p-6 md:p-7">
+                    <span class="font-serif italic text-accentSecondary text-2xl">02</span>
+                    <div class="flex items-end justify-between gap-4">
+                        <div>
+                            <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-1 block">Restós & cafés</span>
+                            <span class="font-serif text-2xl md:text-3xl leading-tight">Gastronomía</span>
+                        </div>
+                        <span class="w-10 h-10 shrink-0 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-accentPrimary group-hover:border-accentPrimary transition-all duration-300">
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                        </span>
+                    </div>
+                </div>
+            </a>
+            <a href="entretenimiento.html" class="reveal group relative block h-44 md:h-56 rounded-[2rem] overflow-hidden border border-white/10 shadow-xl transition-all duration-500 ease-out hover:-translate-y-2 hover:border-white/25" style="transition-delay:.2s">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779542797/ARCHI_402462_qrz8r4.jpg" alt="Entretenimiento" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+                <div class="relative h-full flex flex-col justify-between p-6 md:p-7">
+                    <span class="font-serif italic text-accentSecondary text-2xl">03</span>
+                    <div class="flex items-end justify-between gap-4">
+                        <div>
+                            <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-1 block">Planes & noche</span>
+                            <span class="font-serif text-2xl md:text-3xl leading-tight">Entretenimiento</span>
+                        </div>
+                        <span class="w-10 h-10 shrink-0 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-accentPrimary group-hover:border-accentPrimary transition-all duration-300">
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </nav>
     </div>
 </header>
 
