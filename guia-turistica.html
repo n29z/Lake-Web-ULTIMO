@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Turística — Lake Villa | Villa Carlos Paz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter','sans-serif'], serif: ['Playfair Display','serif'] },
+                    colors: { bgPrimary:'#F1D8BB', accentPrimary:'#8DC0D1', accentSecondary:'#D9A384', cardBg:'#FAF3EA' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        #mobile-menu.open { opacity: 1; pointer-events: auto; }
+        #menu-btn { background:transparent; border:0; padding:0; cursor:pointer; outline:none; top:26px; transition:top 0.3s ease; position:fixed; }
+        #menu-btn:focus { outline:none; }
+        #menu-btn .bar { position:absolute; left:50%; width:24px; height:2.5px; background:#fff; border-radius:2px; transform:translateX(-50%); transition:transform 0.4s cubic-bezier(0.65,0,0.35,1), top 0.4s cubic-bezier(0.65,0,0.35,1), opacity 0.2s ease; }
+        #menu-btn .bar:nth-child(1) { top:9px; }
+        #menu-btn .bar:nth-child(2) { top:15px; }
+        #menu-btn .bar:nth-child(3) { top:21px; }
+        #menu-btn.open .bar:nth-child(1) { top:15px; transform:translateX(-50%) rotate(45deg); }
+        #menu-btn.open .bar:nth-child(2) { opacity:0; transform:translateX(-50%) scaleX(0); }
+        #menu-btn.open .bar:nth-child(3) { top:15px; transform:translateX(-50%) rotate(-45deg); }
+        #menu-btn.scrolled { top:18px; }
+        .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+
+    </style>
+</head>
+<body class="bg-bgPrimary text-neutral-800">
+
+<!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-6 px-6 md:px-12 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+                <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <a href="guia-turistica.html" class="text-accentPrimary">Guía Turística</a>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
+            </div>
+        </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:0; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
+    </nav>
+
+
+    <button id="menu-btn" class="md:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
+        <a href="index.html#home" class="font-serif text-4xl m-link">Inicio</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <a href="guia-turistica.html" class="font-serif text-4xl m-link">Guía Turística</a>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
+    </div>
+
+<!-- HERO -->
+<header class="relative h-[55vh] md:h-[70vh] flex items-end overflow-hidden">
+    <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234657/WhatsApp_Image_2023-02-18_at_6.37.28_PM_-_copia_sntivk.jpg" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+    <div class="relative z-10 text-white px-8 md:px-20 pb-16 md:pb-28 reveal max-w-7xl w-full mx-auto">
+        <span class="text-accentPrimary text-xs font-bold uppercase tracking-[0.35em] mb-5 block">Guía Turística</span>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 leading-[1.05]">Descubrí<br><span class="italic">Villa Carlos Paz</span></h1>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="bg-bgPrimary border-y border-neutral-400/30 py-5 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-700">
+            <a href="index.html" class="hover:text-accentPrimary transition-colors">Lake Villa</a>
+            <span class="text-neutral-200">/</span>
+            <span class="text-neutral-700">Guía Turística</span>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIONES DE LA GUÍA -->
+<section class="bg-white py-20 md:py-32 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+
+            <a href="turismo.html" class="reveal group relative block aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780094047/ChatGPT_Image_29_may_2026_07_33_57_p.m_rtg9es.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Turismo">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-8 md:p-10 flex flex-col justify-end">
+                    <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-3xl mb-4"></iconify-icon>
+                    <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-2 block">Turismo & Aventura</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl mb-3 leading-tight">Turismo</h3>
+                    <p class="text-white/70 text-sm leading-relaxed mb-5">Sierras, lago, paisajes y adrenalina, a minutos de Lake Villa.</p>
+                    <span class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2 group-hover:gap-3 transition-all duration-300">EXPLORAR →</span>
+                </div>
+            </a>
+
+            <a href="gastronomia.html" class="reveal group relative block aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200" style="transition-delay:.1s">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780095030/ChatGPT_Image_29_may_2026_07_50_14_p.m_ugrk6n.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Gastronomía">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-8 md:p-10 flex flex-col justify-end">
+                    <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-3xl mb-4"></iconify-icon>
+                    <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-2 block">Restaurantes & Cafés</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl mb-3 leading-tight">Gastronomía</h3>
+                    <p class="text-white/70 text-sm leading-relaxed mb-5">Restaurantes, cafés y meriendas para todos los gustos.</p>
+                    <span class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2 group-hover:gap-3 transition-all duration-300">EXPLORAR →</span>
+                </div>
+            </a>
+
+            <a href="entretenimiento.html" class="reveal group relative block aspect-[3/4] rounded-[3rem] overflow-hidden shadow-xl transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-neutral-900/10 border border-transparent hover:border-neutral-200" style="transition-delay:.2s">
+                <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780172311/ChatGPT_Image_30_may_2026_05_18_22_p.m_depsg6.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" alt="Entretenimiento">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-8 md:p-10 flex flex-col justify-end">
+                    <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-3xl mb-4"></iconify-icon>
+                    <span class="text-accentPrimary text-[9px] font-bold uppercase tracking-widest mb-2 block">Recreación & Noche</span>
+                    <h3 class="text-white font-serif text-3xl md:text-4xl mb-3 leading-tight">Entretenimiento</h3>
+                    <p class="text-white/70 text-sm leading-relaxed mb-5">Planes, actividades y eventos para el día y la noche.</p>
+                    <span class="text-[#D4A373] text-[10px] font-bold tracking-[0.2em] flex items-center gap-2 group-hover:gap-3 transition-all duration-300">EXPLORAR →</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-neutral-900 border-t border-white/10 text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="font-serif text-2xl tracking-tight uppercase">LakeVilla</a>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+            <a href="turismo.html" class="hover:text-white transition-colors">Turismo</a>
+            <a href="gastronomia.html" class="hover:text-white transition-colors">Gastronomía</a>
+            <a href="entretenimiento.html" class="hover:text-white transition-colors">Entretenimiento</a>
+            <a href="index.html#contact" class="hover:text-white transition-colors">Contacto</a>
+        </div>
+        <p class="text-neutral-600 text-[10px] tracking-[0.3em] uppercase">© 2026 Lake Villa</p>
+    </div>
+</footer>
+
+
+
+<script>
+    const nav     = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menu-btn');
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            nav.classList.add('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='1'; document.getElementById('greca-band').classList.replace('opacity-0','opacity-100');
+            nav.classList.remove('py-6');
+            menuBtn.classList.add('scrolled');
+        } else {
+            nav.classList.remove('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='0'; document.getElementById('greca-band').classList.replace('opacity-100','opacity-0');
+            nav.classList.add('py-6');
+            menuBtn.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle + scroll lock
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMenu() {
+        const isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+            mobileMenu.classList.remove('open');
+            menuBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            mobileMenu.classList.add('open');
+            menuBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+
+    // Generic accordion maker
+    function makeAccordion(btnId, subId, arrowId) {
+        const btn = document.getElementById(btnId);
+        const sub = document.getElementById(subId);
+        const arr = document.getElementById(arrowId);
+        if (!btn || !sub) return;
+        btn.addEventListener('click', () => {
+            const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+            sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+            if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
+        });
+    }
+    makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

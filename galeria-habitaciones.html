@@ -110,25 +110,7 @@
                     </div>
                 </div>
                 <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
-                <!-- GUÍA DROPDOWN -->
-                <div class="relative dropdown-parent">
-                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
-                        GUÍA TURÍSTICA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
-                    </button>
-                    <div class="dropdown-menu absolute top-full right-0 pt-5 z-[90]">
-                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[200px] border border-neutral-100">
-                            <a href="turismo.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
-                                <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-base"></iconify-icon> Turismo
-                            </a>
-                            <a href="gastronomia.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
-                                <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-base"></iconify-icon> Gastronomía
-                            </a>
-                            <a href="entretenimiento.html" class="flex items-center gap-3 px-5 py-3.5 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
-                                <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-base"></iconify-icon> Entretenimiento
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <a href="guia-turistica.html" class="hover:text-accentSecondary transition-colors">Guía Turística</a>
                 <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
                    class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
                     Reservar
@@ -171,25 +153,7 @@
             </div>
         </div>
         <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
-        <!-- Guía accordion -->
-        <div class="text-center">
-            <button id="guide-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
-                Guía Turística <iconify-icon id="guide-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
-            </button>
-            <div id="guide-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
-                <div class="flex flex-col gap-4 pt-5">
-                    <a href="turismo.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
-                        <iconify-icon icon="solar:routing-bold" class="text-accentPrimary text-xl"></iconify-icon>Turismo
-                    </a>
-                    <a href="gastronomia.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
-                        <iconify-icon icon="solar:chef-hat-minimalistic-bold" class="text-accentPrimary text-xl"></iconify-icon>Gastronomía
-                    </a>
-                    <a href="entretenimiento.html" class="font-serif text-2xl m-link flex items-center gap-3 justify-center">
-                        <iconify-icon icon="solar:music-note-2-bold" class="text-accentPrimary text-xl"></iconify-icon>Entretenimiento
-                    </a>
-                </div>
-            </div>
-        </div>
+        <a href="guia-turistica.html" class="font-serif text-4xl m-link">Guía Turística</a>
         <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
            class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
             Reservar
@@ -355,7 +319,6 @@
             });
         }
         makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
-        makeAccordion('guide-toggle',   'guide-submenu',   'guide-arrow');
         // Reveal
         const observer = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('active'); }); }, { threshold: 0.1 });
     
