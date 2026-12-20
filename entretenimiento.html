@@ -39,13 +39,14 @@
         .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
 
     </style>
+    <link rel="stylesheet" href="css/lake-nav.css">
 </head>
 <body class="bg-bgPrimary text-neutral-800">
 
 <!-- NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-[65] transition-all duration-300 py-6 px-6 md:px-12 text-white">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+    <nav id="navbar" class="fixed w-full z-[65] py-6 px-6 md:px-12 text-white">
+        <div class="nav-inner max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="nav-logo w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
             <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
                 <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
                 <!-- GALERÍA DROPDOWN -->
@@ -571,5 +572,6 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
-</body>
+
+<script src="js/lake-nav.js"></script></body>
 </html>
