@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/rediseno/sello-lake.png" crossorigin fetchpriority="high">
     <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
     
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -80,6 +81,8 @@
 
         /* ===== Intro: el sello de Lake reflejado en el lago ===== */
         #intro { position: fixed; inset: 0; z-index: 200; pointer-events: none; --s: min(46vw, 190px, 34vh); }
+        /* espera a que el sello esté cargado y la página armada; recién ahí arranca */
+        .intro-espera #intro *, .intro-espera .hero-bg, .intro-espera .hero-copy { animation-play-state: paused !important; }
         #intro .half { position: absolute; left: 0; right: 0; height: 50.2%; overflow: hidden; }
         #intro .cielo { top: 0; background: radial-gradient(70% 90% at 50% 100%, #2C6372 0%, #22505D 45%, #183C46 100%);
             animation: abreArriba 1.15s cubic-bezier(.76,0,.24,1) 2.85s forwards; }
@@ -192,11 +195,14 @@
 </head>
 <body class="bg-bgPrimary text-neutral-800">
 
-    <!-- Intro: el sello reflejado en el lago (una vez por visita; ?intro la fuerza) -->
+    <!-- Intro: el sello reflejado en el lago (al abrir o recargar; ?intro la fuerza) -->
     <script>
         try {
-            // Se ve una vez por visita. Con ?intro en la dirección se vuelve a ver siempre.
-            if (!sessionStorage.getItem('lv-intro') || /[?&]intro\b/.test(location.search)) document.documentElement.classList.add('intro-on');
+            // Se ve cada vez que se abre o recarga la web; no al volver a Inicio desde otra página del sitio.
+            var modoCarga = (performance.getEntriesByType('navigation')[0] || {}).type;
+            var vieneDeAdentro = document.referrer.indexOf(location.origin + '/') === 0;
+            if (/[?&]intro\b/.test(location.search) || modoCarga === 'reload' || (!vieneDeAdentro && modoCarga !== 'back_forward'))
+                document.documentElement.classList.add('intro-on', 'intro-espera');
         } catch (e) {}
     </script>
     <div id="intro" aria-hidden="true">
@@ -225,13 +231,27 @@
             document.documentElement.style.overflow = 'hidden';
             addEventListener('touchmove', frenar, { passive: false });
             addEventListener('wheel', frenar, { passive: false });
-            setTimeout(function () {
+            function terminar() {
                 document.documentElement.style.overflow = '';
                 removeEventListener('touchmove', frenar);
                 removeEventListener('wheel', frenar);
                 intro.remove();
-                try { sessionStorage.setItem('lv-intro', '1'); } catch (e) {}
-            }, 4100);
+            }
+            var arrancada = false;
+            function arrancar() {
+                if (arrancada) return; arrancada = true;
+                requestAnimationFrame(function () { requestAnimationFrame(function () {
+                    document.documentElement.classList.remove('intro-espera');
+                    setTimeout(terminar, 4100);
+                }); });
+            }
+            var sello = new Image(), faltan = 2;
+            function listo() { if (--faltan === 0) arrancar(); }
+            sello.onload = sello.onerror = listo;
+            sello.crossOrigin = 'anonymous'; // igual que la máscara CSS, así usa la misma descarga
+            sello.src = 'images/rediseno/sello-lake.png';
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(listo, 60); }); else listo();
+            setTimeout(arrancar, 3000); // tope: nunca dejar la pantalla esperando
         })();
     </script>
 
