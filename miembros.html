@@ -40,7 +40,7 @@
         .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
 
     </style>
-    <link rel="stylesheet" href="css/lake-nav.css?v=2">
+    <link rel="stylesheet" href="css/lake-nav.css?v=3">
 </head>
 <body class="bg-bgPrimary text-neutral-800">
 
@@ -78,11 +78,11 @@
                 <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
                 <a href="guia-turistica.html" class="hover:text-accentSecondary transition-colors">Guía Turística</a>
                 <a href="miembros.html" aria-current="page"
-                   class="bg-[#F1D8BB] hover:bg-accentPrimary text-neutral-900 px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                   class="btn-miembros bg-[#F1D8BB] text-neutral-900 px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
                     Miembros
                 </a>
                 <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
-                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap -ml-3 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                   class="btn-reservar bg-accentPrimary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap -ml-3 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
                     Reservar
                 </a>
             </div>
@@ -125,11 +125,11 @@
         <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
         <a href="guia-turistica.html" class="font-serif text-4xl m-link">Guía Turística</a>
         <a href="miembros.html" aria-current="page"
-           class="bg-[#F1D8BB] hover:bg-accentPrimary text-neutral-900 px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+           class="btn-miembros bg-[#F1D8BB] text-neutral-900 px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
             Miembros
         </a>
         <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
-           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+           class="btn-reservar bg-accentPrimary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
             Reservar
         </a>
     </div>
@@ -143,15 +143,15 @@
 </style>
 <header class="relative h-[82svh] min-h-[32rem] md:h-[88vh] md:min-h-[38rem] flex items-center justify-center overflow-hidden bg-ink">
     <img data-portada
-         src="images/miembros-portada-2400.webp"
-         srcset="images/miembros-portada-1200.webp 1200w, images/miembros-portada-2400.webp 2400w"
-         sizes="100vw"
-         alt="Huéspedes en el balcón de Lake Villa con una picada, frente al lago San Roque y las sierras"
+         src="images/miembros-atardecer-2400.webp"
+         srcset="images/miembros-atardecer-1200.webp 1200w, images/miembros-atardecer-2400.webp 2400w"
+         sizes="(max-width: 767px) 260vw, 100vw"
+         alt="Atardecer sobre el lago San Roque, con el sol cayendo detrás de las sierras"
          fetchpriority="high"
-         class="portada-foto absolute inset-0 w-full h-full object-cover object-[64%_38%] md:object-[50%_32%]">
-    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/60"></div>
+         class="portada-foto absolute inset-0 w-full h-full object-cover object-[52%_50%] md:object-[50%_30%]">
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/25 via-ink/20 to-ink/50"></div>
     <div class="relative z-10 text-center text-white px-6 max-w-3xl -mt-6 md:-mt-10 reveal">
-        <span class="text-accentPrimary text-[11px] md:text-xs font-semibold uppercase tracking-[0.3em] mb-5 block">Programa de huéspedes</span>
+        <span class="text-white [text-shadow:0_1px_10px_rgba(43,35,30,.65)] text-[11px] md:text-xs font-semibold uppercase tracking-[0.3em] mb-5 block">Programa de huéspedes</span>
         <h1 class="font-serif text-[3.25rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[1.02] mb-6">Lake <span class="italic">Miembros</span></h1>
         <p class="text-white/85 text-base md:text-lg font-light leading-relaxed mb-9 max-w-md md:max-w-xl mx-auto">Tu descuento para volver, que crece cada vez que venís, y beneficios en lugares de Carlos Paz.</p>
         <a href="#area-miembro" class="inline-flex items-center gap-2 bg-white text-neutral-900 px-9 py-4 rounded-full font-semibold uppercase text-[10px] tracking-widest hover:bg-accentPrimary hover:text-white transition-all shadow-xl">Ver mi voucher <iconify-icon icon="solar:arrow-down-linear" class="text-sm"></iconify-icon></a>

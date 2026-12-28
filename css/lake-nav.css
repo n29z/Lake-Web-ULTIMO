@@ -127,3 +127,10 @@
 @media (prefers-reduced-motion: reduce) {
     #navbar, #navbar .nav-inner, #mobile-menu, #mobile-menu > * { transition: none !important; }
 }
+
+/* Miembros (arena) y Reservar (celeste): al pasar el mouse por uno, se cambian los colores entre sí */
+.btn-reservar { transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease, color .15s ease .05s !important; }
+@media (hover: hover) {
+    .btn-miembros:hover, :has(> .btn-reservar:hover) > .btn-miembros { background-color: #8DC0D1 !important; }
+    .btn-reservar:hover, :has(> .btn-miembros:hover) > .btn-reservar { background-color: #F1D8BB !important; color: #171717 !important; }
+}
