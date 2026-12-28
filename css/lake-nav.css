@@ -107,11 +107,14 @@
 }
 #gallery-submenu a iconify-icon { color: #D9A384 !important; }
 
-/* Reservar */
+/* Miembros y Reservar */
 #mobile-menu > a:not(.m-link) {
     margin-top: 22px !important; width: 100%; text-align: center;
     padding: 17px 20px !important; transform: none; border-radius: 9999px;
 }
+#mobile-menu > a:not(.m-link) + a:not(.m-link) { margin-top: 10px !important; }
+#mobile-menu > a.nav-actual:not(.m-link) { color: #171717 !important; }
+#mobile-menu.open > *:nth-child(7) { transition-delay: .3s; }
 #mobile-menu.open > a:not(.m-link):hover { transform: none !important; }
 
 /* Guarda al pie de la tarjeta */

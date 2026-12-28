@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lake Miembros — Lake Villa | Villa Carlos Paz</title>
+    <meta name="description" content="Registrate gratis en Lake Miembros: tu descuento para volver a Lake Villa y beneficios en Villa Carlos Paz.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773536077/Isologotipo_redondo_Lake_Villa_1_q3zvdv.png">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat','sans-serif'], serif: ['Fraunces','serif'] },
+                    colors: { bgPrimary:'#F1D8BB', accentPrimary:'#8DC0D1', accentSecondary:'#D9A384', cardBg:'#FAF3EA', lakeDeep:'#22505D', terracotaDark:'#A3593A', ink:'#2B231E' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22,1,0.36,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        #mobile-menu.open { opacity: 1; pointer-events: auto; }
+        #menu-btn { background:transparent; border:0; padding:0; cursor:pointer; outline:none; top:26px; transition:top 0.3s ease; position:fixed; }
+        #menu-btn:focus { outline:none; }
+        #menu-btn .bar { position:absolute; left:50%; width:24px; height:2.5px; background:#fff; border-radius:2px; transform:translateX(-50%); transition:transform 0.4s cubic-bezier(0.65,0,0.35,1), top 0.4s cubic-bezier(0.65,0,0.35,1), opacity 0.2s ease; }
+        #menu-btn .bar:nth-child(1) { top:9px; }
+        #menu-btn .bar:nth-child(2) { top:15px; }
+        #menu-btn .bar:nth-child(3) { top:21px; }
+        #menu-btn.open .bar:nth-child(1) { top:15px; transform:translateX(-50%) rotate(45deg); }
+        #menu-btn.open .bar:nth-child(2) { opacity:0; transform:translateX(-50%) scaleX(0); }
+        #menu-btn.open .bar:nth-child(3) { top:15px; transform:translateX(-50%) rotate(-45deg); }
+        #menu-btn.scrolled { top:18px; }
+        .dropdown-menu { opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.25s ease; }
+        .dropdown-parent:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+
+    </style>
+    <link rel="stylesheet" href="css/lake-nav.css?v=2">
+</head>
+<body class="bg-bgPrimary text-neutral-800">
+
+<!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-[65] py-6 px-6 md:px-12 text-white">
+        <div class="nav-inner max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 z-50"><img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1779547631/Sello_de_agua_ld5alu.png" class="nav-logo w-10 h-10 md:w-12 md:h-12 object-contain" alt="Lake Villa"><span class="font-serif text-2xl tracking-tight uppercase">LakeVilla</span></a>
+            <div class="hidden lg:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] items-center">
+                <a href="index.html#home" class="hover:text-accentSecondary transition-colors">Inicio</a>
+                <!-- GALERÍA DROPDOWN -->
+                <div class="relative dropdown-parent">
+                    <button class="flex items-center gap-1.5 hover:text-accentSecondary transition-colors cursor-default">
+                        GALERÍA <iconify-icon icon="solar:alt-arrow-down-linear" class="text-sm mt-px"></iconify-icon>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 pt-5 z-[90]">
+                        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden min-w-[220px] border border-neutral-100">
+                            <a href="galeria-exterior.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-base"></iconify-icon> Vista Exterior
+                            </a>
+                            <a href="galeria-espacios.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-base"></iconify-icon> Espacios Compartidos
+                            </a>
+                            <a href="galeria-quinchos.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-base"></iconify-icon> Quinchos
+                            </a>
+                            <a href="galeria-piscinas.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-base"></iconify-icon> Piscinas
+                            </a>
+                            <a href="galeria-habitaciones.html" class="flex items-center gap-3 px-6 py-4 text-neutral-600 hover:bg-bgPrimary/30 transition-colors text-[10px] font-bold uppercase tracking-widest">
+                                <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-base"></iconify-icon> Habitaciones & Loft
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="hover:text-accentSecondary transition-colors">Contacto</a>
+                <a href="guia-turistica.html" class="hover:text-accentSecondary transition-colors">Guía Turística</a>
+                <a href="miembros.html" aria-current="page"
+                   class="bg-[#F1D8BB] hover:bg-accentSecondary text-neutral-900 px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap ml-2 shadow-md hover:shadow-accentSecondary/30 hover:scale-105">
+                    Miembros
+                </a>
+                <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+                   class="bg-accentPrimary hover:bg-accentSecondary text-white px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap -ml-3 shadow-md hover:shadow-accentPrimary/30 hover:scale-105">
+                    Reservar
+                </a>
+            </div>
+        </div>
+
+        <div id="greca-band" style="position:absolute; bottom:-8px; left:0; right:0; height:16px; z-index:10; pointer-events:none; opacity:0; transition:opacity 0.3s; background-image:url(https://res.cloudinary.com/dgtu1lv4q/image/upload/v1780086886/loo_x3claf.png); background-repeat:repeat-x; background-size:auto 100%;"></div>
+    </nav>
+
+
+    <button id="menu-btn" class="lg:hidden fixed right-6 z-[70] w-8 h-8" aria-label="Menú">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-900/90 backdrop-blur-md z-[60] flex flex-col items-center justify-center gap-5 text-white opacity-0 pointer-events-none transition-all duration-500">
+        <a href="index.html#home" class="font-serif text-4xl m-link">Inicio</a>
+        <!-- Galería accordion -->
+        <div class="text-center">
+            <button id="gallery-toggle" class="font-serif text-3xl flex items-center gap-3 mx-auto hover:text-accentPrimary transition-colors">
+                Galería <iconify-icon id="gallery-arrow" icon="solar:alt-arrow-down-linear" class="text-xl transition-transform duration-300 inline-block"></iconify-icon>
+            </button>
+            <div id="gallery-submenu" style="max-height:0;overflow:hidden;transition:max-height 0.45s ease">
+                <div class="flex flex-col gap-3 pt-5">
+                    <a href="galeria-exterior.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:home-bold" class="text-[#B8774E] text-lg"></iconify-icon>Vista Exterior
+                    </a>
+                    <a href="galeria-espacios.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:sofa-bold" class="text-[#B8774E] text-lg"></iconify-icon>Espacios Compartidos
+                    </a>
+                    <a href="galeria-quinchos.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:fire-bold" class="text-[#B8774E] text-lg"></iconify-icon>Quinchos
+                    </a>
+                    <a href="galeria-piscinas.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:waterdrops-bold" class="text-[#B8774E] text-lg"></iconify-icon>Piscinas
+                    </a>
+                    <a href="galeria-habitaciones.html" class="font-serif text-xl m-link flex items-center gap-3 justify-center">
+                        <iconify-icon icon="solar:bed-bold" class="text-[#B8774E] text-lg"></iconify-icon>Habitaciones & Loft
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#contact" class="font-serif text-4xl m-link">Contacto</a>
+        <a href="guia-turistica.html" class="font-serif text-4xl m-link">Guía Turística</a>
+        <a href="miembros.html" aria-current="page"
+           class="bg-[#F1D8BB] hover:bg-accentSecondary text-neutral-900 px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Miembros
+        </a>
+        <a href="https://www.airbnb.com.ar/rooms/1682812961281706131" target="_blank"
+           class="bg-accentPrimary hover:bg-accentSecondary text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:scale-105">
+            Reservar
+        </a>
+    </div>
+
+<!-- HERO -->
+<style>
+    @keyframes portada-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+    .portada-foto { animation: portada-zoom 24s ease-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) { .portada-foto { animation: none; } }
+    #area-miembro { scroll-margin-top: 7rem; }
+</style>
+<header class="relative h-[82svh] min-h-[32rem] md:h-[88vh] md:min-h-[38rem] flex items-center justify-center overflow-hidden bg-ink">
+    <img data-portada
+         src="images/miembros-portada-2400.webp"
+         srcset="images/miembros-portada-1200.webp 1200w, images/miembros-portada-2400.webp 2400w"
+         sizes="100vw"
+         alt="Huéspedes en el balcón de Lake Villa con una picada, frente al lago San Roque y las sierras"
+         fetchpriority="high"
+         class="portada-foto absolute inset-0 w-full h-full object-cover object-[64%_38%] md:object-[50%_32%]">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/60"></div>
+    <div class="relative z-10 text-center text-white px-6 max-w-3xl -mt-6 md:-mt-10 reveal">
+        <span class="text-accentPrimary text-[11px] md:text-xs font-semibold uppercase tracking-[0.3em] mb-5 block">Programa de huéspedes</span>
+        <h1 class="font-serif text-[3.25rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[1.02] mb-6">Lake <span class="italic">Miembros</span></h1>
+        <p class="text-white/85 text-base md:text-lg font-light leading-relaxed mb-9 max-w-md md:max-w-xl mx-auto">Tu descuento para volver, que crece cada vez que venís, y beneficios en lugares de Carlos Paz.</p>
+        <a href="#area-miembro" class="inline-flex items-center gap-2 bg-white text-neutral-900 px-9 py-4 rounded-full font-semibold uppercase text-[10px] tracking-widest hover:bg-accentPrimary hover:text-white transition-all shadow-xl">Ver mi voucher <iconify-icon icon="solar:arrow-down-linear" class="text-sm"></iconify-icon></a>
+    </div>
+</header>
+
+<main class="bg-bgPrimary relative z-10 rounded-t-[2.75rem] md:rounded-t-[5rem] -mt-12 md:-mt-16">
+
+<!-- ÁREA DEL MIEMBRO -->
+<section class="px-5 sm:px-8 lg:px-10 pt-12 md:pt-20 relative">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_24rem] gap-5 lg:gap-6 items-stretch">
+            <div id="area-miembro" data-panel="anfitrion.html" class="bg-white rounded-[2rem] shadow-xl shadow-neutral-900/[0.06] p-6 sm:p-8 lg:p-10 min-h-[18rem] flex flex-col justify-center" aria-live="polite"></div>
+
+            <!-- NIVELES (al costado del voucher) -->
+            <aside class="bg-white rounded-[2rem] shadow-xl shadow-neutral-900/[0.06] p-5 sm:p-7 flex flex-col" aria-labelledby="titulo-niveles">
+                <div class="px-3 pt-1 mb-4">
+                    <span class="text-terracotaDark text-[10px] font-semibold uppercase tracking-[0.25em] mb-2 block">Tres niveles</span>
+                    <h2 id="titulo-niveles" class="font-serif text-2xl sm:text-[1.75rem] text-ink leading-tight">Cuanto más volvés, <span class="italic">más cerca</span></h2>
+                </div>
+                <ol class="flex flex-col gap-1 flex-1 justify-center">
+                <li data-nivel-card="nuevo" style="--tinte:#F3E5D6" class="group lg:flex-1 flex items-center gap-4 rounded-2xl p-3 pr-4 transition-colors duration-300 hover:bg-[var(--tinte)] data-[actual]:bg-[var(--tinte)]">
+                    <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[var(--tinte)] group-data-[actual]:bg-white flex items-center justify-center shrink-0 transition-colors"><iconify-icon icon="solar:key-minimalistic-2-linear" class="text-2xl" style="color:#8A6A4F"></iconify-icon></span>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-serif text-xl text-ink leading-none">Welcome</h3>
+                            <span data-tu-nivel class="hidden whitespace-nowrap rounded-full bg-lakeDeep text-white px-2 py-0.5 text-[8px] font-semibold uppercase tracking-widest">Tu nivel</span>
+                        </div>
+                        <p class="text-xs text-neutral-600 mt-1.5 leading-snug">Al registrarte en la web.</p>
+                    </div>
+                    <span class="font-serif text-3xl text-lakeDeep leading-none shrink-0">5<span class="text-base align-top">%</span></span>
+                </li>
+                <li data-nivel-card="estuvo" style="--tinte:#DCEAF0" class="group lg:flex-1 flex items-center gap-4 rounded-2xl p-3 pr-4 transition-colors duration-300 hover:bg-[var(--tinte)] data-[actual]:bg-[var(--tinte)]">
+                    <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[var(--tinte)] group-data-[actual]:bg-white flex items-center justify-center shrink-0 transition-colors"><iconify-icon icon="solar:users-group-rounded-linear" class="text-2xl" style="color:#3D6170"></iconify-icon></span>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-serif text-xl text-ink leading-none">Friends</h3>
+                            <span data-tu-nivel class="hidden whitespace-nowrap rounded-full bg-lakeDeep text-white px-2 py-0.5 text-[8px] font-semibold uppercase tracking-widest">Tu nivel</span>
+                        </div>
+                        <p class="text-xs text-neutral-600 mt-1.5 leading-snug">Después de tu primera estadía.</p>
+                    </div>
+                    <span class="font-serif text-3xl text-lakeDeep leading-none shrink-0">10<span class="text-base align-top">%</span></span>
+                </li>
+                <li data-nivel-card="vuelve" style="--tinte:#EAD0C2" class="group lg:flex-1 flex items-center gap-4 rounded-2xl p-3 pr-4 transition-colors duration-300 hover:bg-[var(--tinte)] data-[actual]:bg-[var(--tinte)]">
+                    <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[var(--tinte)] group-data-[actual]:bg-white flex items-center justify-center shrink-0 transition-colors"><iconify-icon icon="solar:medal-ribbon-star-linear" class="text-2xl" style="color:#9A5A3F"></iconify-icon></span>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-serif text-xl text-ink leading-none">Signature</h3>
+                            <span data-tu-nivel class="hidden whitespace-nowrap rounded-full bg-lakeDeep text-white px-2 py-0.5 text-[8px] font-semibold uppercase tracking-widest">Tu nivel</span>
+                        </div>
+                        <p class="text-xs text-neutral-600 mt-1.5 leading-snug">Desde tu segunda estadía, y lo mantenés.</p>
+                    </div>
+                    <span class="font-serif text-3xl text-lakeDeep leading-none shrink-0">15<span class="text-base align-top">%</span></span>
+                </li>
+                </ol>
+            </aside>
+        </div>
+    </div>
+
+    <!-- BENEFICIOS DEL MIEMBRO (se completa al entrar) -->
+    <div id="beneficios-miembro" class="hidden max-w-6xl mx-auto pt-16 md:pt-20"></div>
+</section>
+
+<!-- QUÉ TE DA SER MIEMBRO -->
+<section class="px-4 sm:px-6 lg:px-10 pt-20 md:pt-28">
+    <div class="max-w-6xl mx-auto">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-4 lg:gap-12 lg:items-end mb-10 md:mb-12 px-1">
+            <div>
+                <span class="text-terracotaDark text-[10px] md:text-xs font-semibold uppercase tracking-[0.25em] mb-4 block">Qué te da ser miembro</span>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.05]">Una cuenta, <span class="italic">dos beneficios</span></h2>
+            </div>
+            <p class="text-sm md:text-base text-neutral-700 leading-relaxed lg:max-w-md lg:justify-self-end">Te registrás una vez y queda todo en tu cuenta: tu descuento para volver a Lake y los beneficios que vamos sumando en la ciudad.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+            <article class="reveal bg-white rounded-[2rem] shadow-sm p-7 md:p-10 flex flex-col gap-4">
+                <span class="w-14 h-14 rounded-2xl bg-[#DCEAF0] flex items-center justify-center"><iconify-icon icon="solar:ticket-sale-linear" class="text-2xl text-lakeDeep"></iconify-icon></span>
+                <h3 class="font-serif text-2xl md:text-3xl text-ink mt-2">Tu descuento en Lake Villa</h3>
+                <p class="text-sm text-neutral-700 leading-relaxed">Apenas creás tu cuenta aparece tu voucher con tu código, listo para usar. Empieza en 5 % y sube a 10 % y 15 % a medida que volvés. Cuando reservás por Airbnb, pegás el código en el chat y te aplicamos el descuento.</p>
+            </article>
+            <article class="reveal bg-white rounded-[2rem] shadow-sm p-7 md:p-10 flex flex-col gap-4" style="transition-delay:.1s">
+                <span class="w-14 h-14 rounded-2xl bg-[#F3E5D6] flex items-center justify-center"><iconify-icon icon="solar:map-point-wave-linear" class="text-2xl text-terracotaDark"></iconify-icon></span>
+                <h3 class="font-serif text-2xl md:text-3xl text-ink mt-2">Beneficios en Carlos Paz</h3>
+                <p class="text-sm text-neutral-700 leading-relaxed">Debajo de tu voucher vas a ver promos y oportunidades en lugares turísticos, gastronómicos y de entretenimiento de la ciudad. Cada publicación tiene la descripción del lugar, su Instagram y cómo llegar.</p>
+                <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-cardBg px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-terracotaDark"><iconify-icon icon="solar:map-point-wave-linear"></iconify-icon>Turismo</span>
+                    <span class="inline-flex items-center gap-2 rounded-full bg-cardBg px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-terracotaDark"><iconify-icon icon="solar:chef-hat-minimalistic-linear"></iconify-icon>Gastronomía</span>
+                    <span class="inline-flex items-center gap-2 rounded-full bg-cardBg px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-terracotaDark"><iconify-icon icon="solar:music-note-2-linear"></iconify-icon>Entretenimiento</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- CÓMO FUNCIONA -->
+        <ol class="reveal mt-5 lg:mt-6 bg-white rounded-[2rem] shadow-sm grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200/80">
+            <li class="flex gap-5 items-start p-7 md:px-10 md:py-8 lg:p-10"><span class="font-serif text-4xl text-accentSecondary leading-none">01</span><p class="text-sm text-neutral-700 leading-relaxed"><strong class="block font-serif font-normal text-xl text-ink mb-1">Entrás con Google</strong>Completás tus datos una sola vez.</p></li>
+            <li class="flex gap-5 items-start p-7 md:px-10 md:py-8 lg:p-10"><span class="font-serif text-4xl text-accentSecondary leading-none">02</span><p class="text-sm text-neutral-700 leading-relaxed"><strong class="block font-serif font-normal text-xl text-ink mb-1">Ves tu voucher</strong>Copiás tu código cuando vayas a reservar.</p></li>
+            <li class="flex gap-5 items-start p-7 md:px-10 md:py-8 lg:p-10"><span class="font-serif text-4xl text-accentSecondary leading-none">03</span><p class="text-sm text-neutral-700 leading-relaxed"><strong class="block font-serif font-normal text-xl text-ink mb-1">Aprovechás los beneficios</strong>Mirás las promos de Carlos Paz durante tu estadía.</p></li>
+        </ol>
+    </div>
+</section>
+
+<!-- REGLAS -->
+<section class="px-4 sm:px-6 lg:px-10 pt-20 md:pt-24 pb-24 md:pb-32">
+    <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-8 px-1">
+            <span class="text-terracotaDark text-[10px] md:text-xs font-semibold uppercase tracking-[0.25em] mb-3 block">Para tener en cuenta</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-ink leading-tight">Reglas <span class="italic">claras</span></h2>
+        </div>
+        <ul class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+            <li class="bg-white/70 rounded-[1.5rem] p-6 flex flex-col gap-4"><span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center"><iconify-icon icon="solar:chat-round-dots-linear" class="text-terracotaDark text-xl"></iconify-icon></span><p class="text-sm text-neutral-700 leading-relaxed">Si reservás por Airbnb, mandanos tu código por el chat de Airbnb y te aplicamos el descuento.</p></li>
+            <li class="bg-white/70 rounded-[1.5rem] p-6 flex flex-col gap-4"><span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center"><iconify-icon icon="solar:layers-minimalistic-linear" class="text-terracotaDark text-xl"></iconify-icon></span><p class="text-sm text-neutral-700 leading-relaxed">Los descuentos no se suman entre sí.</p></li>
+            <li class="bg-white/70 rounded-[1.5rem] p-6 flex flex-col gap-4"><span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center"><iconify-icon icon="solar:calendar-linear" class="text-terracotaDark text-xl"></iconify-icon></span><p class="text-sm text-neutral-700 leading-relaxed">Vencen a los 12 meses. Cada estadía nueva lo renueva.</p></li>
+            <li class="bg-white/70 rounded-[1.5rem] p-6 flex flex-col gap-4"><span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center"><iconify-icon icon="solar:sun-2-linear" class="text-terracotaDark text-xl"></iconify-icon></span><p class="text-sm text-neutral-700 leading-relaxed">Valen todo el año, también en temporada alta.</p></li>
+        </ul>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-neutral-900 border-t border-white/10 text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="index.html" class="font-serif text-2xl tracking-tight uppercase">LakeVilla</a>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+            <a href="turismo.html" class="hover:text-white transition-colors">Turismo</a>
+            <a href="gastronomia.html" class="hover:text-white transition-colors">Gastronomía</a>
+            <a href="entretenimiento.html" class="hover:text-white transition-colors">Entretenimiento</a>
+            <a href="index.html#contact" class="hover:text-white transition-colors">Contacto</a>
+            <a href="privacidad.html" class="hover:text-white transition-colors">Privacidad</a>
+        </div>
+        <p class="text-neutral-600 text-[10px] tracking-[0.3em] uppercase">© 2026 Lake Villa</p>
+    </div>
+</footer>
+
+
+
+<script>
+    const nav     = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menu-btn');
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            nav.classList.add('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='1'; document.getElementById('greca-band').classList.replace('opacity-0','opacity-100');
+            nav.classList.remove('py-6');
+            menuBtn.classList.add('scrolled');
+        } else {
+            nav.classList.remove('bg-neutral-900/95','backdrop-blur-md','py-4','border-b','border-white/10'); var gb=document.getElementById('greca-band'); if(gb) gb.style.opacity='0'; document.getElementById('greca-band').classList.replace('opacity-100','opacity-0');
+            nav.classList.add('py-6');
+            menuBtn.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle + scroll lock
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMenu() {
+        const isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+            mobileMenu.classList.remove('open');
+            menuBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            mobileMenu.classList.add('open');
+            menuBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.m-link').forEach(link => link.addEventListener('click', toggleMenu));
+
+    // Generic accordion maker
+    function makeAccordion(btnId, subId, arrowId) {
+        const btn = document.getElementById(btnId);
+        const sub = document.getElementById(subId);
+        const arr = document.getElementById(arrowId);
+        if (!btn || !sub) return;
+        btn.addEventListener('click', () => {
+            const open = sub.style.maxHeight && sub.style.maxHeight !== '0px';
+            sub.style.maxHeight = open ? '0px' : (sub.scrollHeight + 60) + 'px';
+            if (arr) arr.style.transform = open ? '' : 'rotate(180deg)';
+        });
+    }
+    makeAccordion('gallery-toggle', 'gallery-submenu', 'gallery-arrow');
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="js/miembros-datos.js?v=3"></script>
+<script src="js/miembros-ui.js?v=20261228b"></script>
+<script src="js/miembros-page.js?v=20261228e"></script>
+<script src="js/lake-nav.js?v=2"></script>
+</body>
+</html>

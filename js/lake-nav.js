@@ -16,10 +16,11 @@
     actualizar();
 
     // Marca la página actual en el desplegable y en el menú del celular
-    var aqui = location.pathname.split('/').pop() || 'index.html';
+    // (la web publicada muestra las direcciones sin .html)
+    var aqui = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
     document.querySelectorAll('.dropdown-menu a, #mobile-menu a').forEach(function (a) {
-        var destino = (a.getAttribute('href') || '').split('#')[0];
-        if (destino && destino === aqui && aqui !== 'index.html') a.classList.add('nav-actual');
+        var destino = (a.getAttribute('href') || '').split('#')[0].replace(/\.html$/, '');
+        if (destino && destino === aqui && aqui !== 'index') a.classList.add('nav-actual');
     });
 
     // Desplegable: también con toque (tablets) y teclado
@@ -59,7 +60,7 @@
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && mm.classList.contains('open')) { btn.click(); btn.focus(); }
     });
-    window.matchMedia('(min-width: 768px)').addEventListener('change', function (m) {
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) {
         if (m.matches && mm.classList.contains('open')) btn.click();
     });
 })();
