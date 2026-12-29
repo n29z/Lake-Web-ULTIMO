@@ -121,9 +121,10 @@
         @keyframes soloAparece { from { opacity: 0; } to { opacity: 1; } }
         @keyframes heroSettle { from { transform: scale(1.12); } to { transform: scale(1); } }
         .hero-bg { transform-origin: 50% 50%; }
-        /* Portada de celular: lago claro arriba, más oscuro detrás del título */
+        /* Portada de celular: el texto va sobre el cielo, para que se vean el lago y la mesa */
         @media (max-width: 767px) and (orientation: portrait) {
-            .hero-velo { background: linear-gradient(180deg, rgba(10,25,32,.45) 0%, rgba(10,25,32,.12) 14%, rgba(10,25,32,.18) 27%, rgba(10,25,32,.62) 40%, rgba(10,25,32,.6) 60%, rgba(10,25,32,.2) 80%, rgba(10,25,32,.3) 100%) !important; }
+            .hero-velo { background: linear-gradient(180deg, rgba(18,44,58,.5) 0%, rgba(18,44,58,.42) 16%, rgba(18,44,58,.5) 34%, rgba(18,44,58,.12) 48%, rgba(10,25,32,.04) 70%, rgba(10,25,32,.2) 100%) !important; }
+            .hero-copy { margin-bottom: 36vh; }
             .hero-copy > span { color: #F1D8BB; }
             .hero-copy h1 { font-size: min(3rem, calc((100vw - 48px) / 8.6)); }
         }
@@ -199,7 +200,7 @@
         }
 
     </style>
-    <link rel="stylesheet" href="css/lake-nav.css?v=5">
+    <link rel="stylesheet" href="css/lake-nav.css?v=6">
 </head>
 <body class="bg-bgPrimary text-neutral-800">
 
@@ -354,7 +355,7 @@
 
 <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
         <picture>
-            <source media="(max-width: 767px) and (orientation: portrait)" srcset="images/portada-celular.webp">
+            <source media="(max-width: 767px) and (orientation: portrait)" srcset="images/portada-celular-picada.webp">
             <img src="https://res.cloudinary.com/dgtu1lv4q/image/upload/v1773234657/WhatsApp_Image_2023-02-18_at_6.37.28_PM_-_copia_sntivk.jpg" class="hero-bg absolute inset-0 w-full h-full object-cover">
         </picture>
         <div class="hero-velo absolute inset-0 bg-black/40"></div>

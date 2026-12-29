@@ -24,6 +24,8 @@
 }
 #navbar .nav-logo { transition: width .5s ease, height .5s ease; }
 #navbar.is-pill .nav-logo { width: 40px; height: 40px; }
+/* En celular y tablet va solo el sello: ya dice Lake Villa */
+@media (max-width: 1023px) { #navbar .nav-logo + span { display: none; } }
 #greca-band { display: none !important; }
 
 /* Botón hamburguesa centrado dentro de la cápsula */
